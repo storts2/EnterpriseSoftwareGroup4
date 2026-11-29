@@ -20,4 +20,25 @@ public interface IApiService
     Task<Employee> CreateEmployeeAsync(Employee job);
 
     Task<bool> DeleteEmployeeByIdAsync(int id);
+
+    // client methods - Johny
+    Task<IEnumerable<Client>> GetAllClientsAsync();
+    Task<Client> GetClientByIdAsync(int id);
+    Task<Client> CreateClientAsync(Client client);
+    Task<bool> DeleteClientByIdAsync(int id);
+    Task<Client> UpdateClientAsync(Client client);
+
+    // schedule methods - Johny
+    Task<IEnumerable<Schedule>> GetAllSchedulesAsync();
+    Task<Schedule> GetScheduleByIdAsync(int id);
+    Task<Schedule> CreateScheduleAsync(Schedule schedule);
+    Task<bool> DeleteScheduleByIdAsync(int id);
+    Task<Schedule> UpdateScheduleAsync(Schedule schedule);
+
+    // Payment methods - Johny
+    Task<IEnumerable<Payment>> GetAllPaymentsAsync();
+    Task<Payment> GetPaymentByIdAsync(int id);
+    Task<Payment> CreatePaymentAsync(Payment payment);
+    Task<bool> DeletePaymentByIdAsync(int id);
+    Task<Payment> UpdatePaymentAsync(Payment payment);
 }
