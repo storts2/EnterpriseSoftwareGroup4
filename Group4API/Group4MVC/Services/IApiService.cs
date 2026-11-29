@@ -51,4 +51,23 @@ public interface IApiService
     Task<bool> CreateVehiclesAsync(Vehicle vehicle);
     Task<bool> DeleteVehicleAsync(int Id);
     Task<bool> UpdateVehicleAsync(int Id, Vehicle vehicle);
+
+    // Field Report methods - Nabeel
+    Task<IEnumerable<FieldReport>> GetReportAsync();
+    Task<FieldReport> GetReportByIdAsync(int id);
+    Task<FieldReport> AddNewReportAsync(FieldReport fieldReport);
+
+    // Material methods - Nabeel
+    Task<IEnumerable<Material>> GetMaterialsAsync();
+    Task<Material> GetMaterialByIdAsync(int id);
+    Task<Material> CreateMaterialAsync(FieldReport fieldReport);
+    Task<bool> EditMaterialAsync(Material material);
+    Task<bool> DeleteMaterialAsync(Material material);
+
+    // Warehouse methods - Nabeel
+    Task<IEnumerable<Warehouse>> ShowShelvesAsync();
+    Task<Warehouse> GetShelfByIdAsync(int id);
+    Task<IEnumerable<Warehouse>> GetEmptyShelvesAsync();
+    Task<bool> UpdateShelfAsync(Warehouse shelf);
+    Task<bool> ReserveShelfAsync(Warehouse shelf);
 }
