@@ -1,0 +1,107 @@
+﻿using Group4API.Models;
+using Group4MVC.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Group4MVC.Controllers
+{
+    public class ToolController : Controller
+    {
+        private readonly IApiService _apiService;
+        public ToolController(IApiService apiService)
+        {
+            _apiService = apiService ?? throw new ArgumentNullException(nameof(apiService));
+        }
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            IEnumerable<Tools>? tools = await _apiService.GetAllToolsAsync();
+
+            return View(tools);
+        }
+        [HttpGet]
+        public IActionResult AddTool()
+        {
+            return View();
+        }
+        [HttpGet]
+        public async Task<IActionResult> UpdateTool(int Id)
+        {
+            if (Id <= 0)
+            {
+                return BadRequest("Wrong tool Id provided.");
+            }
+
+            Tools? tool = await _apiService.GetToolsByIdAsync(Id);
+
+            if (tool == null)
+            {
+                return NotFound();
+            }
+
+            return View(tool);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateTool(Tools tool)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View("AddTool", tool);
+            }
+
+            bool success = await _apiService.CreateToolsAsync(tool);
+            if (!success)
+            {
+                ModelState.AddModelError("", "Tool creation cannot happen.");
+                return View("AddTool", tool);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateTool(int Id, Tools tool)
+        {
+            if (Id <= 0 || Id != tool.ToolId)
+            {
+                return BadRequest("The wrong tool Id is provided.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(tool);
+            }
+
+            bool success = await _apiService.UpdateToolAsync(Id, tool);
+
+            if (!success)
+            {
+                ModelState.AddModelError("", "The tool cannot be updated.");
+                return View(tool);
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteTool(int Id)
+        {
+            if (Id <= 0)
+            {
+                return BadRequest("Wrong tool Id provided.");
+            }
+
+            bool success = await _apiService.DeleteToolAsync(Id);
+
+            if (!success)
+            {
+                TempData["Error"] = "Cannot delete the tool.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}
