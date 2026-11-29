@@ -1,0 +1,27 @@
+﻿@model IEnumerable<Employee>
+
+<table class="table table-secondary table-hover align-middle p-2 rounded-3 overflow-hidden">
+    <thead>
+        <tr>
+            <th>Employee Name</th>
+            <th>Employee Role</th>
+            <th>Edit Employee</th>
+            <th>Delete Employee</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.EmployeeName</td>
+                <td>@e.Role</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" asp-controller="Employee" asp-action="Delete" asp-route-id="@e.EmployeeId">Delete</a>
+                </td>
+                <td>
+                    <a class="btn btn-danger btn-sm" asp-controller="Employee" asp-action="Delete" asp-route-id="@e.EmployeeId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

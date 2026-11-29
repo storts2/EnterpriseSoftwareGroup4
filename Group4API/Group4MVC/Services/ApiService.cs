@@ -3,7 +3,6 @@ using Newtonsoft.Json;
 
 namespace Group4MVC.Services;
 
-// Made by Matthew
 public class ApiService : IApiService
 {
     private readonly HttpClient _httpClient;
@@ -13,6 +12,7 @@ public class ApiService : IApiService
         _httpClient = httpClient;
     }
 
+    // job methods - Matthew
     public async Task<IEnumerable<Job>> GetAllJobsAsync()
     {
         var response = await _httpClient.GetAsync("api/job");
@@ -53,6 +53,7 @@ public class ApiService : IApiService
         return response.IsSuccessStatusCode;
     }
 
+    // Employee Methods - Matthew
     public async Task<IEnumerable<Employee>> GetAllEmployeesAsync()
     {
         var response = await _httpClient.GetAsync("api/employee");
@@ -78,6 +79,17 @@ public class ApiService : IApiService
     public async Task<Employee> CreateEmployeeAsync(Employee employee)
     {
         var response = await _httpClient.PostAsJsonAsync("api/employee", employee);
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Employee>(jsonString);
+        }
+        return null;
+    }
+
+    public async Task<Employee> UpdateEmployeeAsync(Employee employee)
+    {
+        var response = await _httpClient.PutAsJsonAsync("api/employee", employee);
         if (response.IsSuccessStatusCode)
         {
             var jsonString = await response.Content.ReadAsStringAsync();
@@ -114,7 +126,6 @@ public class ApiService : IApiService
             return JsonConvert.DeserializeObject<Client>(jsonString);
         }
         return null;
-    }
     }
 
     public async Task<Client> CreateClientAsync(Client client)

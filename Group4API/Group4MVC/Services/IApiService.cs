@@ -2,23 +2,19 @@
 
 namespace Group4MVC.Services;
 
-// Made by Matthew
 public interface IApiService
 {
+    // Job methods - Matthew
     Task<IEnumerable<Job>> GetAllJobsAsync();
-
     Task<Job> GetJobByIdAsync(int id);
-
     Task<Job> CreateJobAsync(Job job);
-
     Task<bool> DeleteJobByIdAsync(int id);
-    
+
+    // Employee methods - Matthew
     Task<IEnumerable<Employee>> GetAllEmployeesAsync();
-
     Task<Employee> GetEmployeeByIdAsync(int id);
-
-    Task<Employee> CreateEmployeeAsync(Employee job);
-
+    Task<Employee> CreateEmployeeAsync(Employee employee);
+    Task<Employee> UpdateEmployeeAsync(Employee employee);
     Task<bool> DeleteEmployeeByIdAsync(int id);
 
     // client methods - Johny
