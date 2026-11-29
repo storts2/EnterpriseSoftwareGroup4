@@ -31,6 +31,14 @@ public class EmployeeRepo : IEmployeeRepo
         return employee;
     }
 
+    public Employee UpdateEmployee(Employee employee)
+    {
+        _context.Employees.Update(employee);
+        _context.SaveChanges();
+
+        return employee;
+    }
+
     public void DeleteEmployeeById(int id)
     {
         Employee deletedEmployee = GetEmployeeById(id);

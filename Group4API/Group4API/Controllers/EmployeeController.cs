@@ -41,6 +41,14 @@ public class EmployeeController : ControllerBase
         return CreatedAtAction("GetEmployeeById", new { id = addEmployee.EmployeeId }, addEmployee);
     }
 
+    [HttpPut]
+    public ActionResult<Employee> Update([FromBody] Employee employee)
+    {
+        Employee updatedEmployee = _employees.UpdateEmployee(employee);
+
+        return CreatedAtAction("GetEmployeeById", new { id = updatedEmployee.EmployeeId }, updatedEmployee);
+    }
+
     [HttpDelete("{id}")]
     public ActionResult DeleteEmployeeById(int id) 
     {

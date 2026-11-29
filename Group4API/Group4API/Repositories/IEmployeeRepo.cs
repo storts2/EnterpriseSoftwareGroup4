@@ -11,5 +11,7 @@ public interface IEmployeeRepo
 
     Employee AddEmployee(Employee employee);
 
+    Employee UpdateEmployee(Employee employee);
+
     void DeleteEmployeeById(int id);
 }
