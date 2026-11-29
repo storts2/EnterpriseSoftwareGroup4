@@ -25,9 +25,25 @@ public class EmployeeController : Controller
         return View();
     }
 
+    public async Task<IActionResult> UpdateEmployee(int id)
+    {
+        Employee employee = await _apiService.GetEmployeeByIdAsync(id);
+
+        return View(employee);
+    }
+
     public async Task<IActionResult> Create(Employee employee)
     {
         await _apiService.CreateEmployeeAsync(employee);
+
+        IEnumerable<Employee>? employees = await _apiService.GetAllEmployeesAsync();
+
+        return View("Index", employees);
+    }
+
+    public async Task<IActionResult> Update(Employee employee)
+    {
+        await _apiService.UpdateEmployeeAsync(employee);
 
         IEnumerable<Employee>? employees = await _apiService.GetAllEmployeesAsync();
 
