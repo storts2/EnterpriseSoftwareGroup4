@@ -115,7 +115,6 @@ public class ApiService : IApiService
         }
         return null;
     }
-    }
 
     public async Task<Client> CreateClientAsync(Client client)
     {

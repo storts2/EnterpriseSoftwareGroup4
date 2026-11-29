@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Job>
+
+<table class="table table-secondary table-hover align-middle p-2 rounded-3 overflow-hidden">
+    <thead>
+        <tr>
+            <th>Client Id</th>
+            <th>Materials</th>
+            <th>Tools</th>
+            <th>Vehicles</th>
+            <th>Job Type</th>
+            <th>Edit Job</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var j in Model)
+        {
+            <tr>
+                <td>@j.ClientId</td>
+                <td>
+                    @foreach (var m in j.Material)
+                    {
+                        <div>@m.Name</div>
+                    }
+                </td>
+                <td>
+                    @foreach (var t in j.Tool)
+                    {
+                        <div>@t.Name</div>
+                    }
+                </td>
+                <td>
+                    @foreach (var v in j.Vehicle)
+                    {
+                        <div>@v.LicensePlate</div>
+                    }
+                </td>
+                <td>@j.JobType</td>
+                <td>
+                    <a>Edit Job</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
