@@ -1,5 +1,6 @@
 ﻿using Group4API.Models;
 using Newtonsoft.Json;
+using System.Text;
 
 namespace Group4MVC.Services;
 
@@ -254,5 +255,162 @@ public class ApiService : IApiService
             return JsonConvert.DeserializeObject<Payment>(jsonString);
         }
         return null;
+    }
+
+    // Tools and Vehicles methods created by Haseeb
+    public async Task<bool> CreateToolsAsync(Tools tool)
+    {
+        if (tool == null)
+        {
+            return false;
+        }
+
+        var jsonString = JsonConvert.SerializeObject(tool);
+        using var content = new StringContent(
+            jsonString,
+            Encoding.UTF8,
+            "application/json"
+            );
+
+        using var response = await _httpClient.PostAsync(
+            "api/Tool", content);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> DeleteToolAsync(int id)
+    {
+        if (id <= 0)
+        {
+            return false;
+        }
+
+        using var response = await _httpClient.DeleteAsync(
+            $"api/Tool/{id}");
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<IEnumerable<Tools>> GetAllToolsAsync()
+    {
+        using var response = await _httpClient.GetAsync("api/Tool");
+
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<IEnumerable<Tools>>(jsonString);
+        }
+        return new List<Tools>();
+    }
+
+    public async Task<Tools?> GetToolsByIdAsync(int id)
+    {
+        using var response = await _httpClient.GetAsync($"api/Tool/{id}");
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Tools>(jsonString);
+        }
+        return null;
+
+    }
+
+    public async Task<bool> UpdateToolAsync(int Id, Tools tool)
+    {
+        if (Id <= 0 || tool == null)
+        {
+            return false;
+        }
+
+        var jsonString = JsonConvert.SerializeObject(tool);
+        using var content = new StringContent(
+            jsonString,
+            Encoding.UTF8,
+            "application/json");
+
+        using var response = await _httpClient.PutAsync(
+            $"api/Tool/{Id}", content);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> CreateVehiclesAsync(Vehicle vehicle)
+    {
+        if (vehicle == null)
+        {
+            return false;
+        }
+
+        var jsonString = JsonConvert.SerializeObject(vehicle);
+        using var content = new StringContent(
+            jsonString,
+            Encoding.UTF8,
+            "application/json"
+            );
+
+        using var response = await _httpClient.PostAsync("api/vehicle", content);
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> DeleteVehicleAsync(int id)
+    {
+        if (id <= 0)
+        {
+            return false;
+        }
+
+        using var response = await _httpClient.DeleteAsync(
+            $"api/vehicle/{id}"
+            );
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<IEnumerable<Vehicle>?> GetAllVehiclesAsync()
+    {
+        using var response = await _httpClient.GetAsync("api/vehicle");
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString)
+                ?? new List<Vehicle>();
+        }
+
+        return new List<Vehicle>();
+    }
+
+    public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
+    {
+        if (Id <= 0)
+        {
+            return null;
+        }
+
+        using var response = await _httpClient.GetAsync($"api/vehicle/{Id}");
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
+        }
+        return null;
+    }
+
+    public async Task<bool> UpdateVehicleAsync(int Id, Vehicle vehicle)
+    {
+        if (Id <= 0 || vehicle == null)
+        {
+            return false;
+        }
+
+        var jsonString = JsonConvert.SerializeObject(vehicle);
+        using var content = new StringContent(
+            jsonString,
+            Encoding.UTF8,
+            "application/json");
+
+        using var response = await _httpClient.PutAsync(
+            $"api/vehicle/{Id}", content);
+
+        return response.IsSuccessStatusCode;
     }
 }

@@ -41,14 +41,14 @@ public interface IApiService
     // Tool methods - Haseeb
     Task<IEnumerable<Tools>> GetAllToolsAsync();
     Task<Tools> GetToolsByIdAsync(int Id);
-    Task<Tools> CreateToolsAsync(Tools tool);
+    Task<bool> CreateToolsAsync(Tools tool);
     Task<bool> DeleteToolAsync(int Id);
-    Task<Tools> UpdateToolAsync(Tools tool);
+    Task<bool> UpdateToolAsync(int Id, Tools tool);
 
     // Vehicle methods - Haseeb
     Task<IEnumerable<Vehicle>> GetAllVehiclesAsync();
     Task<Vehicle> GetVehiclesByIdAsync(int Id);
-    Task<Vehicle> CreateVehiclesAsync(Tools tool);
+    Task<bool> CreateVehiclesAsync(Vehicle vehicle);
     Task<bool> DeleteVehicleAsync(int Id);
-    Task<Vehicle> UpdateVehicleAsync(Tools tool);
+    Task<bool> UpdateVehicleAsync(int Id, Vehicle vehicle);
 }
