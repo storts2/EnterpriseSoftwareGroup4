@@ -46,6 +46,26 @@
                                 </li>
                             </ul>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="jobsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Employees
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="jobsDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Employee" asp-action="Index">
+                                        All Employees
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Employee" asp-action="AddEmployee">
+                                        Create Employee
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
                     </ul>
                 </div>
             </div>

@@ -5,6 +5,8 @@
         <tr>
             <th>Employee Name</th>
             <th>Employee Role</th>
+            <th>Edit Employee</th>
+            <th>Delete Employee</th>
         </tr>
     </thead>
     <tbody>
@@ -13,6 +15,12 @@
             <tr>
                 <td>@e.EmployeeName</td>
                 <td>@e.Role</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" asp-controller="Employee" asp-action="Delete" asp-route-id="@e.EmployeeId">Delete</a>
+                </td>
+                <td>
+                    <a class="btn btn-danger btn-sm" asp-controller="Employee" asp-action="Delete" asp-route-id="@e.EmployeeId">Delete</a>
+                </td>
             </tr>
         }
     </tbody>
