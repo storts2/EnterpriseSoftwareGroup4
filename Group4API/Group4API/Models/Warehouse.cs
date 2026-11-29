@@ -9,10 +9,12 @@ namespace Group4API.Models
         [Key]
         public int ShelfID { get; set; }
 
-        public List<int> EmptyShelves { get; set; }
+        public bool Reserved { get; set; }
 
-        public List<int> FilledShelves { get; set; }
+        public bool Empty { get; set; }
 
-        public string EmployeeJobs { get; set; }
+        public bool Filled { get; set; }
+
+        public string? StoredItem { get; set; }
     }
 }

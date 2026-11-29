@@ -12,7 +12,7 @@ namespace Group4API.Repositories
 
         Material GetMaterialById(int id);
 
-        Material EditMaterial(Material Material);
+        void EditMaterial(Material Material);
 
         void DeleteMaterial(Material material);
     }

@@ -12,7 +12,7 @@ namespace Group4API.Repositories
 
         IEnumerable<Warehouse> GetEmptyShelves();
 
-        Warehouse UpdateShelf(Warehouse shelf);
+        void UpdateShelf(Warehouse shelf);
 
         void ReserveShelf(Warehouse shelf);
     }

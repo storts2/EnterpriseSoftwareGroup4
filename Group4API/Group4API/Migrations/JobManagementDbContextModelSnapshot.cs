@@ -330,16 +330,16 @@ namespace Group4API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShelfID"));
 
-                    b.Property<string>("EmployeeJobs")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("Empty")
+                        .HasColumnType("bit");
 
-                    b.PrimitiveCollection<string>("EmptyShelves")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("Filled")
+                        .HasColumnType("bit");
 
-                    b.PrimitiveCollection<string>("FilledShelves")
-                        .IsRequired()
+                    b.Property<bool>("Reserved")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("StoredItem")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ShelfID");

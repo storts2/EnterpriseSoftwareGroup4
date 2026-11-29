@@ -93,9 +93,10 @@ namespace Group4API.Migrations
                 {
                     ShelfID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    EmptyShelves = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FilledShelves = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    EmployeeJobs = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Reserved = table.Column<bool>(type: "bit", nullable: false),
+                    Empty = table.Column<bool>(type: "bit", nullable: false),
+                    Filled = table.Column<bool>(type: "bit", nullable: false),
+                    StoredItem = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {

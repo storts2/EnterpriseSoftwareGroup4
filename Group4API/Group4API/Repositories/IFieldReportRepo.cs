@@ -9,7 +9,7 @@ namespace Group4API.Repositories
     {
         IEnumerable<FieldReport> GetReport();
 
-        FieldReport GetReportByDate(Date date);
+        FieldReport GetReportById(int id);
 
         FieldReport AddNewReport(FieldReport report);
 
