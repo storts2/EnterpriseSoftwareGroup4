@@ -2,6 +2,7 @@
 using Group4API.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
+// made by johny
 namespace Group4API.Controllers
 {
     [Route("api/[controller]")]
@@ -16,7 +17,7 @@ namespace Group4API.Controllers
         }
 
         [HttpGet]
-        public ActionResult<Schedule> GetSechules()
+        public ActionResult<IEnumerable<Schedule>> GetSchedules()
         {
             var schedules = _scheduleRepository.GetAllSchedules();
             return Ok(schedules);

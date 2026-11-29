@@ -17,6 +17,9 @@ public class Program
 
         builder.Services.AddScoped<IEmployeeRepo, EmployeeRepo>();
         builder.Services.AddScoped<IJobRepo, JobRepo>();
+        builder.Services.AddScoped<IClientRepository, ClientRepository>();
+        builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
+        builder.Services.AddScoped<IScheduleRepository, ScheduleRepository>();
 
         builder.Services.AddControllers();
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
