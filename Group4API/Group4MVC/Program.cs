@@ -1,3 +1,5 @@
+using Group4MVC.Services;
+
 namespace Group4MVC
 {
     public class Program
@@ -8,6 +10,10 @@ namespace Group4MVC
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddHttpClient<IApiService, ApiService>(
+                    client => { client.BaseAddress = new Uri("http://localhost:5280/"); }
+                );
 
             var app = builder.Build();
 
