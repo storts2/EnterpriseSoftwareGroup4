@@ -8,6 +8,8 @@
         <input asp-for="Job.JobType" class="p-1 rounded-2 border-0" />
     </div>
 
+    <input asp-for="Job.JobId" type="hidden" />
+
     <div class="d-flex flex-column">
         <label>Client</label>
         @foreach (Client client in Model.Clients)
@@ -15,7 +17,8 @@
             <div>
                 <input type="radio"
                        name="Job.ClientId"
-                       value="@client.ClientId" />
+                       value="@client.ClientId" 
+                       checked="@(Model.Job.ClientId == client.ClientId)" />
                 <label>@client.FirstName, @client.LastName</label>
             </div>
         }
@@ -28,7 +31,8 @@
             <div>
                 <input type="checkbox"
                        name="SelectedMaterialIds"
-                       value="@material.MaterialID" />
+                       value="@material.MaterialID"
+                       checked="@(Model.Job.MaterialIds.Contains(material.MaterialID))" />
                 <label>@material.Name</label>
             </div>
         }
@@ -41,7 +45,8 @@
             <div>
                 <input type="checkbox"
                        name="SelectedToolIds"
-                       value="@tool.ToolId" />
+                       value="@tool.ToolId"
+                       checked="@(Model.Job.ToolIds.Contains(tool.ToolId))" />
                 <label>@tool.Name</label>
             </div>
         }
@@ -54,7 +59,8 @@
             <div>
                 <input type="checkbox"
                        name="SelectedVehicleIds"
-                       value="@vehicle.VehicleId" />
+                       value="@vehicle.VehicleId"
+                       checked="@(Model.Job.VehicleIds.Contains(vehicle.VehicleId))" />
                 <label>@vehicle.LicensePlate</label>
             </div>
         }
