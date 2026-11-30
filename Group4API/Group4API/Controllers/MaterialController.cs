@@ -10,9 +10,9 @@ namespace Group4API.Controllers
     [ApiController]
     public class MaterialController : ControllerBase
     {
-        private readonly MaterialRepo _repo;
+        private readonly IMaterialRepo _repo;
 
-        public MaterialController(MaterialRepo repo)
+        public MaterialController(IMaterialRepo repo)
         {
             _repo = repo;
         }

@@ -20,6 +20,11 @@ public class Program
         builder.Services.AddScoped<IClientRepository, ClientRepository>();
         builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
         builder.Services.AddScoped<IScheduleRepository, ScheduleRepository>();
+        builder.Services.AddScoped<IToolRepo, ToolRepo>();
+        builder.Services.AddScoped<IMaterialRepo, MaterialRepo>();
+        builder.Services.AddScoped<IVehicleRepo, VehicleRepo>();
+        builder.Services.AddScoped<IFieldReportRepo, FieldReportRepo>();
+
 
         builder.Services.AddControllers();
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
