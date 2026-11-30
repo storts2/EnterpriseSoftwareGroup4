@@ -31,6 +31,14 @@ public class JobRepo : IJobRepo
         return job;
     }
 
+    public Job UpdateJob(Job job)
+    {
+        _context.Jobs.Update(job);
+        _context.SaveChanges();
+
+        return job;
+    }
+
     public void DeleteJobById(int id)
     {
         Job deletedJob = GetJobById(id);
