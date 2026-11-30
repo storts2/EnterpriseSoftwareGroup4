@@ -4,6 +4,8 @@ using System.Text;
 
 namespace Group4MVC.Services;
 
+// Made by Matthew
+
 public class ApiService : IApiService
 {
     private readonly HttpClient _httpClient;
@@ -106,7 +108,7 @@ public class ApiService : IApiService
         return response.IsSuccessStatusCode;
     }
 
-    // client, payment, and schedule methods - Johny
+    // client, payment, and schedule methods - Johny helped
     public async Task<IEnumerable<Client>> GetAllClientsAsync()
     {
         var response = await _httpClient.GetAsync("api/client");
@@ -257,7 +259,7 @@ public class ApiService : IApiService
         return null;
     }
 
-    // Tools and Vehicles methods created by Haseeb
+    // Tools and Vehicles methods created by Haseeb helped
     public async Task<bool> CreateToolsAsync(Tools tool)
     {
         if (tool == null)
