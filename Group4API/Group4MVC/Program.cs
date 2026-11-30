@@ -9,7 +9,18 @@ namespace Group4MVC
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            // Used ai for controller config, when I added a reference to the api the dependency injection broke, this fixes it
+            builder.Services.AddControllersWithViews()
+                .ConfigureApplicationPartManager(manager =>
+                {
+                    var apiPart = manager.ApplicationParts
+                        .FirstOrDefault(part => part.Name == "Group4API");
+
+                    if (apiPart != null)
+                    {
+                        manager.ApplicationParts.Remove(apiPart);
+                    }
+                });
 
             builder.Services.AddHttpClient<IApiService, ApiService>(
                     client => { client.BaseAddress = new Uri("http://localhost:5280/"); }
