@@ -115,6 +115,18 @@ namespace Group4API.Migrations
                     b.Property<string>("JobType")
                         .HasColumnType("nvarchar(max)");
 
+                    b.PrimitiveCollection<string>("MaterialIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.PrimitiveCollection<string>("ToolIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.PrimitiveCollection<string>("VehicleIds")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("JobId");
 
                     b.ToTable("Jobs");
@@ -132,9 +144,6 @@ namespace Group4API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("JobId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -150,8 +159,6 @@ namespace Group4API.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("MaterialID");
-
-                    b.HasIndex("JobId");
 
                     b.ToTable("Materials");
                 });
@@ -235,9 +242,6 @@ namespace Group4API.Migrations
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("JobId")
-                        .HasColumnType("int");
-
                     b.Property<int>("MinimumStockLevel")
                         .HasColumnType("int");
 
@@ -257,8 +261,6 @@ namespace Group4API.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("ToolId");
-
-                    b.HasIndex("JobId");
 
                     b.ToTable("Tools");
                 });
@@ -281,9 +283,6 @@ namespace Group4API.Migrations
 
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
-
-                    b.Property<int?>("JobId")
-                        .HasColumnType("int");
 
                     b.Property<string>("LicensePlate")
                         .IsRequired()
@@ -316,8 +315,6 @@ namespace Group4API.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("VehicleId");
-
-                    b.HasIndex("JobId");
 
                     b.ToTable("Vehicles");
                 });
@@ -356,36 +353,6 @@ namespace Group4API.Migrations
                         .IsRequired();
 
                     b.Navigation("EmployeeID");
-                });
-
-            modelBuilder.Entity("Group4API.Models.Material", b =>
-                {
-                    b.HasOne("Group4API.Models.Job", null)
-                        .WithMany("Material")
-                        .HasForeignKey("JobId");
-                });
-
-            modelBuilder.Entity("Group4API.Models.Tools", b =>
-                {
-                    b.HasOne("Group4API.Models.Job", null)
-                        .WithMany("Tool")
-                        .HasForeignKey("JobId");
-                });
-
-            modelBuilder.Entity("Group4API.Models.Vehicle", b =>
-                {
-                    b.HasOne("Group4API.Models.Job", null)
-                        .WithMany("Vehicle")
-                        .HasForeignKey("JobId");
-                });
-
-            modelBuilder.Entity("Group4API.Models.Job", b =>
-                {
-                    b.Navigation("Material");
-
-                    b.Navigation("Tool");
-
-                    b.Navigation("Vehicle");
                 });
 #pragma warning restore 612, 618
         }

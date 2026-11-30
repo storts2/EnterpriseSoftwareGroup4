@@ -1,0 +1,52 @@
+﻿@model CreateJobViewModel
+
+<form method="post" asp-controller="Job" asp-action="Create">
+
+    <label asp-for="Job.JobType">Job Type</label>
+    <input asp-for="Job.JobType" />
+
+    @foreach (Material material in Model.Materials)
+    {
+        <div>
+            <input type="checkbox"
+                   name="SelectedMaterialIds"
+                   value="@material.MaterialID" />
+
+            <label>@material.Name</label>
+        </div>
+    }
+
+    @foreach (Tools tool in Model.Tools)
+    {
+        <div>
+            <input type="checkbox"
+                   name="SelectedToolIds"
+                   value="@tool.ToolId" />
+
+            <label>@tool.Name</label>
+        </div>
+    }
+
+    @foreach (Vehicle vehicle in Model.Vehicles)
+    {
+        <div>
+            <input type="checkbox"
+                   name="SelectedVehicleIds"
+                   value="@vehicle.VehicleId" />
+
+            <label>@vehicle.LicensePlate</label>
+        </div>
+    }
+
+    @foreach (Client client in Model.Clients)
+    {
+        <div>
+            <input type="radio"
+                   name="Job.ClientId"
+                   value="@client.ClientId" />
+
+            <label>@client.FirstName, @client.LastName</label>
+        </div>
+    }
+    <button type="submit">Create Job</button>
+</form>

@@ -1,42 +1,57 @@
-﻿@model IEnumerable<Job>
+﻿
+@model List<DisplayJobsViewModel>
 
 <table class="table table-secondary table-hover align-middle p-2 rounded-3 overflow-hidden">
     <thead>
         <tr>
-            <th>Client Id</th>
+            <th>Client</th>
             <th>Materials</th>
             <th>Tools</th>
             <th>Vehicles</th>
             <th>Job Type</th>
             <th>Edit Job</th>
+            <th>Delete Job</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var j in Model)
+        @foreach (DisplayJobsViewModel j in Model)
         {
             <tr>
-                <td>@j.ClientId</td>
+                <td>@j.ClientName</td>
                 <td>
-                    @foreach (var m in j.Material)
+                    @foreach (string m in j.Materials)
                     {
-                        <div>@m.Name</div>
+                        <div>@m</div>
                     }
                 </td>
                 <td>
-                    @foreach (var t in j.Tool)
+                    @foreach (string t in j.Tools)
                     {
-                        <div>@t.Name</div>
+                        <div>@t</div>
                     }
                 </td>
                 <td>
-                    @foreach (var v in j.Vehicle)
+                    @foreach (string v in j.Vehicles)
                     {
-                        <div>@v.LicensePlate</div>
+                        <div>@v</div>
                     }
                 </td>
-                <td>@j.JobType</td>
+                <td>@j.Job.JobType</td>
                 <td>
-                    <a>Edit Job</a>
+                    <a asp-controller="Job"
+                       asp-action="Edit"
+                       asp-route-id="@j.Job.JobId"
+                       class="btn btn-warning btn-sm">
+                        Update
+                    </a>
+                </td>
+                <td>
+                    <a asp-controller="Job"
+                       asp-action="Delete"
+                       asp-route-id="@j.Job.JobId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
                 </td>
             </tr>
         }
