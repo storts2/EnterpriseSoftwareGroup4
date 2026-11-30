@@ -77,6 +77,11 @@ public class JobController : Controller
         return RedirectToAction("Index");
     }
 
+    public async Task<IActionResult> Edit(int id)
+    {
+        return View();
+    }
+
     public async Task<IActionResult> Delete(int id)
     {
         await _apiService.DeleteJobByIdAsync(id);

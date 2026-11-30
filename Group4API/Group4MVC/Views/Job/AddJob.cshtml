@@ -1,52 +1,67 @@
 ﻿@model CreateJobViewModel
 
-<form method="post" asp-controller="Job" asp-action="Create">
+<form method="post" asp-controller="Job" asp-action="Create"
+      class="d-flex flex-column gap-3 bg-secondary p-3 rounded-3">
 
-    <label asp-for="Job.JobType">Job Type</label>
-    <input asp-for="Job.JobType" />
+    <div class="d-flex flex-column">
+        <label asp-for="Job.JobType">Job Type</label>
+        <input asp-for="Job.JobType" class="p-1 rounded-2 border-0" />
+    </div>
 
-    @foreach (Material material in Model.Materials)
-    {
-        <div>
-            <input type="checkbox"
-                   name="SelectedMaterialIds"
-                   value="@material.MaterialID" />
+    <div class="d-flex flex-column">
+        <label>Client</label>
+        @foreach (Client client in Model.Clients)
+        {
+            <div>
+                <input type="radio"
+                       name="Job.ClientId"
+                       value="@client.ClientId" />
+                <label>@client.FirstName, @client.LastName</label>
+            </div>
+        }
+    </div>
 
-            <label>@material.Name</label>
-        </div>
-    }
+    <div class="d-flex flex-column">
+        <label>Materials</label>
+        @foreach (Material material in Model.Materials)
+        {
+            <div>
+                <input type="checkbox"
+                       name="SelectedMaterialIds"
+                       value="@material.MaterialID" />
+                <label>@material.Name</label>
+            </div>
+        }
+    </div>
 
-    @foreach (Tools tool in Model.Tools)
-    {
-        <div>
-            <input type="checkbox"
-                   name="SelectedToolIds"
-                   value="@tool.ToolId" />
+    <div class="d-flex flex-column">
+        <label>Tools</label>
+        @foreach (Tools tool in Model.Tools)
+        {
+            <div>
+                <input type="checkbox"
+                       name="SelectedToolIds"
+                       value="@tool.ToolId" />
+                <label>@tool.Name</label>
+            </div>
+        }
+    </div>
 
-            <label>@tool.Name</label>
-        </div>
-    }
+    <div class="d-flex flex-column">
+        <label>Vehicles</label>
+        @foreach (Vehicle vehicle in Model.Vehicles)
+        {
+            <div>
+                <input type="checkbox"
+                       name="SelectedVehicleIds"
+                       value="@vehicle.VehicleId" />
+                <label>@vehicle.LicensePlate</label>
+            </div>
+        }
+    </div>
 
-    @foreach (Vehicle vehicle in Model.Vehicles)
-    {
-        <div>
-            <input type="checkbox"
-                   name="SelectedVehicleIds"
-                   value="@vehicle.VehicleId" />
-
-            <label>@vehicle.LicensePlate</label>
-        </div>
-    }
-
-    @foreach (Client client in Model.Clients)
-    {
-        <div>
-            <input type="radio"
-                   name="Job.ClientId"
-                   value="@client.ClientId" />
-
-            <label>@client.FirstName, @client.LastName</label>
-        </div>
-    }
-    <button type="submit">Create Job</button>
+    <button type="submit"
+            class="bg-success border-0 mt-3 text-white p-2 rounded-4">
+        Create Job
+    </button>
 </form>
