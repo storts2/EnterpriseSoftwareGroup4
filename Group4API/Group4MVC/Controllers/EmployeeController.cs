@@ -34,6 +34,11 @@ public class EmployeeController : Controller
 
     public async Task<IActionResult> Create(Employee employee)
     {
+        if (!ModelState.IsValid)
+        {
+            return View("AddEmployee", employee);
+        }
+
         await _apiService.CreateEmployeeAsync(employee);
 
         IEnumerable<Employee>? employees = await _apiService.GetAllEmployeesAsync();
@@ -43,6 +48,11 @@ public class EmployeeController : Controller
 
     public async Task<IActionResult> Update(Employee employee)
     {
+        if (!ModelState.IsValid)
+        {
+            return View("UpdateEmployee", employee);
+        }
+
         await _apiService.UpdateEmployeeAsync(employee);
 
         IEnumerable<Employee>? employees = await _apiService.GetAllEmployeesAsync();

@@ -1,4 +1,5 @@
-﻿using Group4MVC.Services;
+﻿using Group4API.Models;
+using Group4MVC.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Group4MVC.Controllers
@@ -44,7 +45,7 @@ namespace Group4MVC.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(FieldReportController fieldReport)
+        public async Task<IActionResult> Create(FieldReport fieldReport)
         {
             if (!ModelState.IsValid)
             {
