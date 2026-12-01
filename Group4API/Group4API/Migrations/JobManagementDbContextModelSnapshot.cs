@@ -156,10 +156,6 @@ namespace Group4API.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.PrimitiveCollection<string>("StorageLocation")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("MaterialID");
 
                     b.ToTable("Materials");
