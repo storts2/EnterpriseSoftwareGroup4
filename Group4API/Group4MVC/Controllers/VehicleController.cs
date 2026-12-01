@@ -24,8 +24,6 @@ namespace Group4MVC.Controllers
             return View();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateVehicle(Vehicle vehicle)
         {
             if (!ModelState.IsValid)
@@ -35,45 +33,25 @@ namespace Group4MVC.Controllers
 
             await _apiService.CreateVehiclesAsync(vehicle);
 
-            return RedirectToAction(nameof(Index));
+            IEnumerable<Vehicle>? vehicles = await _apiService.GetAllVehiclesAsync();
+
+            return View("Index", vehicles);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateVehicle(Vehicle vehicle)
+        public async Task<IActionResult> UpdateVehicle(int Id)
         {
-            if (vehicle == null)
-            {
-                return BadRequest("The wrong vehicle information is provided.");
-            }
+            Vehicle vehicle = await _apiService.GetVehiclesByIdAsync(Id);
 
-            if (!ModelState.IsValid)
-            {
-                return View(vehicle);
-            }
-
-            await _apiService.UpdateVehicleAsync(vehicle);
-
-            return RedirectToAction(nameof(Index));
+            return View(vehicle);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteVehicle(int Id)
         {
-            if (Id <= 0)
-            {
-                return BadRequest("Wrong vehicle Id provided.");
-            }
+            await _apiService.DeleteVehicleAsync(Id);
 
-            bool success = await _apiService.DeleteVehicleAsync(Id);
+            IEnumerable<Vehicle>? vehicle = await _apiService.GetAllVehiclesAsync();
 
-            if (!success)
-            {
-                TempData["Error"] = "Cannot delete the vehicle.";
-            }
-
-            return RedirectToAction(nameof(Index));
+            return View("Index", vehicle);
         }
     }
 }
