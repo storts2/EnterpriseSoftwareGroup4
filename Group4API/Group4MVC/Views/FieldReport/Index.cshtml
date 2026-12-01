@@ -13,6 +13,32 @@
 else
 {
     <div class="table-responsive">
-        <table class="table"
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Report</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Employee ID</th>
+                    <th scope="col">Arrived</th>
+                    <th scope="col">Quota Complete</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ReportID</td>
+                        <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@(item.EmployeeID?.EmployeeId.ToString() ?? "Unavailable")</td>
+                        <td>@(item.Arrived ? "Yes" : "No")</td>
+                        <td>@(item.QuotaComplete ? "Yes" : "No")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.ReportID">Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 }
