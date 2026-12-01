@@ -2,7 +2,7 @@
 
 <h2>Delete Vehicle</h2>
 
-<div>Are you sure you want to contine?</div>
+<div>Are you sure you want to continue?</div>
 
 <div>
     <dl class="row">
@@ -16,7 +16,7 @@
         <dd class="col-sm-10">@Model.Year</dd>
     </dl>
 
-    <form method="post" asp-controller="Vehicle" asp-action="DeleteVehicle">
+    <form method="post" asp-controller="Vehicle" asp-action="DeleteVehicle" asp-route-id="@Model.VehicleId">
         <input type="hidden" name="Id" value="@Model.VehicleId" />
         <button type="submit" class="btn btn-danger">Delete Vehicle</button>
 
