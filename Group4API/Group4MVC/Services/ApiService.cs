@@ -3,9 +3,6 @@ using Newtonsoft.Json;
 using System.Text;
 
 namespace Group4MVC.Services;
-
-// Made by Matthew
-
 public class ApiService : IApiService
 {
     private readonly HttpClient _httpClient;

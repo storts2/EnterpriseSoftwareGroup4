@@ -1,5 +1,6 @@
 ﻿using Group4MVC.Services;
 using Microsoft.AspNetCore.Mvc;
+using Group4API.Models;
 
 namespace Group4MVC.Controllers
 {
@@ -44,7 +45,7 @@ namespace Group4MVC.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(FieldReportController fieldReport)
+        public async Task<IActionResult> Create(FieldReport fieldReport)
         {
             if (!ModelState.IsValid)
             {
