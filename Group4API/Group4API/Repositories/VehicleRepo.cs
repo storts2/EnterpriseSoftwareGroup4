@@ -46,7 +46,17 @@ namespace Group4API.Repositories
 
         public Vehicle UpdateVehicle(int Id, Vehicle vehicle)
         {
-            var existingVehicle = _context.Vehicles.Find(Id);
+            if (Id <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Id), "Vehicle Id is wrong.");
+            }
+
+            if (vehicle == null)
+            {
+                throw new ArgumentNullException(nameof(vehicle), "Needs to provided proper vehicle details.");
+            }
+
+            var existingVehicle = GetVehicleById(Id);
             existingVehicle.Make = vehicle.Make;
             existingVehicle.Model = vehicle.Model;
             existingVehicle.Year = vehicle.Year;

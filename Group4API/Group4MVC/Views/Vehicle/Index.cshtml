@@ -2,6 +2,13 @@
 
 <h2>All Vehicles</h2>
 
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Success"]
+    </div>
+}
+
 <a asp-controller="Vehicle"
    asp-action="AddVehicle"
    class="btn btn-success mb-3">

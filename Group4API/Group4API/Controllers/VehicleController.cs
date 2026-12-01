@@ -65,8 +65,37 @@ namespace Group4API.Controllers
         [HttpPut("{Id}")]
         public ActionResult<Vehicle> UpdateVehicle(int Id, [FromBody] Vehicle vehicle)
         {
-            var updatedVehicle = _vehicleRepo.UpdateVehicle(Id, vehicle);
-            return Ok(updatedVehicle);
+            if (Id <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
+
+            if (vehicle == null)
+            {
+                return BadRequest("Vehicle information is required.");
+            }
+
+            if (Id != vehicle.VehicleId)
+            {
+                return BadRequest("Vehicle IDs do not match.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                var updatedVehicle =
+                _vehicleRepo.UpdateVehicle(Id, vehicle);
+
+                return Ok(updatedVehicle);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
 
         [HttpDelete("{Id}")]

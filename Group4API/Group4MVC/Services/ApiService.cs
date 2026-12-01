@@ -327,7 +327,7 @@ public class ApiService : IApiService
 
     public async Task<bool> UpdateToolAsync(int Id, Tools tool)
     {
-        if (Id <= 0 || tool == null)
+        if (Id <= 0 || tool == null || Id != tool.ToolId)
         {
             return false;
         }
@@ -341,7 +341,9 @@ public class ApiService : IApiService
         using var response = await _httpClient.PutAsync(
             $"api/Tool/{Id}", content);
 
-        return response.IsSuccessStatusCode;
+        response.EnsureSuccessStatusCode();
+
+        return true;
     }
 
     public async Task<Vehicle> CreateVehiclesAsync(Vehicle vehicle)
@@ -388,19 +390,49 @@ public class ApiService : IApiService
         return JsonConvert.DeserializeObject<List<Vehicle>>(jsonString)
                ?? new List<Vehicle>();
     }
-
     public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
     {
-        var response = await _httpClient.GetAsync($"api/vehicle/{Id}");
-        var jsonString = await response.Content.ReadAsStringAsync();
+        using var response =
+            await _httpClient.GetAsync($"api/vehicle/{Id}");
+
+        if (response.StatusCode ==
+            System.Net.HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
+        response.EnsureSuccessStatusCode();
+
+        var jsonString =
+            await response.Content.ReadAsStringAsync();
+
         return JsonConvert.DeserializeObject<Vehicle>(jsonString);
     }
 
     public async Task<Vehicle> UpdateVehicleAsync(Vehicle vehicle)
     {
-        using var response = await _httpClient.PutAsJsonAsync($"api/vehicle/{vehicle.VehicleId}", vehicle);
-        var jsonString = await response.Content.ReadAsStringAsync();
-        return JsonConvert.DeserializeObject<Vehicle>(jsonString);
+        if (vehicle == null)
+        {
+            throw new ArgumentNullException(nameof(vehicle));
+        }
+
+        if (vehicle.VehicleId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(vehicle.VehicleId));
+        }
+
+        using var response = await _httpClient.PutAsJsonAsync(
+            $"api/vehicle/{vehicle.VehicleId}", vehicle);
+
+        response.EnsureSuccessStatusCode();
+
+        var jsonString =
+            await response.Content.ReadAsStringAsync();
+
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString)
+            ?? throw new InvalidOperationException(
+                "The API returned invalid vehicle information.");
     }
 
     // Field Report, Material, and Warehouse API Service by Nabeel

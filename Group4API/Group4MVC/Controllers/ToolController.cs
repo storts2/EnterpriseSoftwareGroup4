@@ -129,15 +129,48 @@ namespace Group4MVC.Controllers
                 return View(tool);
             }
 
-            bool success = await _apiService.UpdateToolAsync(Id, tool);
-
-            if (!success)
+            try
             {
-                ModelState.AddModelError("", "The tool cannot be updated.");
-                return View(tool);
+                bool success =
+                    await _apiService.UpdateToolAsync(Id, tool);
+
+                if (!success)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "The tool cannot be updated.");
+
+                    return View(tool);
+                }
+
+                TempData["Success"] =
+                    "Tool updated successfully.";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException ex)
+            {
+                string message = ex.StatusCode switch
+                {
+                    System.Net.HttpStatusCode.NotFound =>
+                        "The tool no longer exists.",
+
+                    System.Net.HttpStatusCode.BadRequest =>
+                        "Invalid tool information provided.",
+
+                    _ => "Unable to update the tool. Please try again."
+                };
+
+                ModelState.AddModelError(string.Empty, message);
+            }
+            catch (TaskCanceledException)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "The request timed out. Please try again.");
             }
 
-            return RedirectToAction(nameof(Index));
+            return View(tool);
         }
 
         [HttpGet]
