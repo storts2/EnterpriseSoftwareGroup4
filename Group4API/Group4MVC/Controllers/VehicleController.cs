@@ -23,23 +23,6 @@ namespace Group4MVC.Controllers
         {
             return View();
         }
-        [HttpGet]
-        public async Task<IActionResult> UpdateVehicle(int Id)
-        {
-            if (Id <= 0)
-            {
-                return BadRequest("Wrong vehicle Id provided.");
-            }
-
-            Vehicle? vehicle = await _apiService.GetVehiclesByIdAsync(Id);
-
-            if (vehicle == null)
-            {
-                return NotFound();
-            }
-
-            return View(vehicle);
-        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
