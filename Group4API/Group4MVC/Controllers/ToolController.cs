@@ -43,7 +43,7 @@ namespace Group4MVC.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreateTool(Tools tool)
+        public async Task<IActionResult> AddTool(Tools tool)
         {
             if (!ModelState.IsValid)
             {
