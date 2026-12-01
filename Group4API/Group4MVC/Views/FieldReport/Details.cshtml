@@ -11,7 +11,7 @@
     <dt class="col-sm-3">Date</dt>
     <dd class="col-sm-9">@Model.Date.ToString("yyyy-MM-dd")</dd>
     <dt class="col-sm-3">Employee ID</dt>
-    <dd class="col-sm-9">@(Model.EmployeeID?.EmployeeId.ToString() ?? "Unavailable")</dd>
+    <dd class="col-sm-9">@(Model.EmployeeId.ToString() ?? "Unavailable")</dd>
     <dt class="col-sm-3">Arrived</dt>
     <dd class="col-sm-9">@(Model.Arrived ? "Yes" : "No")</dd>
     <dt class="col-sm-3">Quota Complete</dt>

@@ -269,13 +269,13 @@ namespace Group4API.Migrations
 
             modelBuilder.Entity("Group4API.Models.FieldReport", b =>
                 {
-                    b.HasOne("Group4API.Models.Employee", "EmployeeID")
+                    b.HasOne("Group4API.Models.Employee", "Employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("EmployeeID");
+                    b.Navigation("Employee");
                 });
 #pragma warning restore 612, 618
         }
