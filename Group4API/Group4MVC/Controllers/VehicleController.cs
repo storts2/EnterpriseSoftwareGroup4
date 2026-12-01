@@ -16,7 +16,7 @@ namespace Group4MVC.Controllers
         {
             IEnumerable<Vehicle>? vehicles = await _apiService.GetAllVehiclesAsync();
 
-            return View(vehicles);
+            return View(vehicles ?? Enumerable.Empty<Vehicle>());
         }
 
         public IActionResult AddVehicle()

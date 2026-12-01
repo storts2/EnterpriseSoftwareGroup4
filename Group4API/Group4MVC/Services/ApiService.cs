@@ -367,13 +367,16 @@ public class ApiService : IApiService
 
     public async Task<IEnumerable<Vehicle>?> GetAllVehiclesAsync()
     {
-        var response = await _httpClient.GetAsync("api/vehicle");
-        if (response.IsSuccessStatusCode)
+        using var response = await _httpClient.GetAsync("api/vehicle");
+
+        var jsonString = await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
         {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString);
+            return null;
         }
-        return null;
+        return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString)
+            ?? new List<Vehicle>();
     }
 
     public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
