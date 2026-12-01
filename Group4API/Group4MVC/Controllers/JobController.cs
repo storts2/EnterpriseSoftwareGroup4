@@ -77,9 +77,32 @@ public class JobController : Controller
         return RedirectToAction("Index");
     }
 
-    public async Task<IActionResult> Edit(int id)
+    public async Task<IActionResult> UpdateJob(int id)
     {
-        return View();
+        CreateJobViewModel viewModel = new CreateJobViewModel();
+
+        viewModel.Job = await _apiService.GetJobByIdAsync(id);
+
+        viewModel.Materials = await _apiService.GetMaterialsAsync();
+        viewModel.Tools = await _apiService.GetAllToolsAsync();
+        viewModel.Vehicles = await _apiService.GetAllVehiclesAsync();
+        viewModel.Clients = await _apiService.GetAllClientsAsync();
+
+        return View(viewModel);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Update(CreateJobViewModel viewModel)
+    {
+        Job job = viewModel.Job;
+
+        job.MaterialIds = viewModel.SelectedMaterialIds;
+        job.ToolIds = viewModel.SelectedToolIds;
+        job.VehicleIds = viewModel.SelectedVehicleIds;
+
+        await _apiService.UpdateJobAsync(job);
+
+        return RedirectToAction("Index");
     }
 
     public async Task<IActionResult> Delete(int id)

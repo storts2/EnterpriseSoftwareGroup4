@@ -1,0 +1,30 @@
+﻿@model Tools
+
+<h2>Update Tool</h2>
+
+<form method="post" asp-controller="Tool" asp-action="UpdateTool" class="flex-column">
+    <div class="d-flex flex-column">
+        <input asp-for="ToolId" type="hidden" />
+    </div>
+    <div class="d-flex flex-column">
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" class="p-1 rounded-2 border-0"/>
+    </div>
+    <div class="d-flex flex-column">
+        <label asp-for="Description">Description</label>
+        <input asp-for="Description" class="p-1 rounded-2 border-0"/>
+    </div>
+    <div class="d-flex flex-column">
+        <label asp-for="Category">Category</label>
+        <input asp-for="Category" class="p-1 rounded-2 border-0"/>
+    </div>
+    <div class="d-flex flex-column">
+        <label asp-for="Brand">Brand</label>
+        <input asp-for="Brand" class="p-1 rounded-2 border-0"/>
+    </div>
+    <div class="d-flex flex-column">
+        <label asp-for="Quantity">Brand</label>
+        <input asp-for="Quantity" class="p-1 rounded-2 border-0"/>
+    </div>
+    <button type="submit" class="bg-sucess">Update Tool</button>
+</form>

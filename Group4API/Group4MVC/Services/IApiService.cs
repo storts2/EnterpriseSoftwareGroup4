@@ -8,6 +8,7 @@ public interface IApiService
     Task<IEnumerable<Job>> GetAllJobsAsync();
     Task<Job> GetJobByIdAsync(int id);
     Task<Job> CreateJobAsync(Job job);
+    Task<Job> UpdateJobAsync(Job job);
     Task<bool> DeleteJobByIdAsync(int id);
 
     // Employee methods - Matthew
