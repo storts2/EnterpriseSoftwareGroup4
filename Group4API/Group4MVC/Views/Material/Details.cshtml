@@ -1,5 +1,22 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Group4API.Models.Material
 @{
+    ViewData["Title"] = "Material Details";
 }
+
+<h1>Material Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Material</dt>
+    <dd>class="col-sm-9">@Model.MaterialID</dd>
+    <dt class="col-sm-3">Name</dt>
+    <dd>class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Category</dt>
+    <dd>class="col-sm-9">@Model.Category</dd>
+    <dt class="col-sm-3">Quantity</dt>
+    <dd>class="col-sm-9">@Model.Quantity</dd>
+    <dt class="col-sm-3">Price</dt>
+    <dd>class="col-sm-9">@Model.Price</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.MaterialID" class="btn btn-outline-primary">Edit Material</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
