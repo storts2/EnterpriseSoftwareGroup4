@@ -415,33 +415,50 @@ public class ApiService : IApiService
         return new List<FieldReport>();
     }
 
-    public async Task<FieldReport> GetReportByIdAsync(int id)
+    public async Task<FieldReport?> GetReportByIdAsync(int id)
     {
-        var response = await _httpClient.GetAsync("api/fieldreport/{id}");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<FieldReport>(jsonString);
-        }
-        return null;
+        using var response = await _httpClient.GetAsync($"api/fieldreport/{id}");
+
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            return null;
+
+        response.EnsureSuccessStatusCode();
+
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<FieldReport>(json);
     }
 
-    public async Task<FieldReport> AddNewReportAsync(FieldReport fieldReport)
+    public async Task<FieldReport?> AddNewReportAsync(FieldReport fieldReport)
     {
-        if (fieldReport == null)
-        {
+        using var response = await _httpClient.PostAsJsonAsync(
+            "api/fieldreport", fieldReport);
+
+        if (!response.IsSuccessStatusCode)
             return null;
-        }
 
-        var jsonString = JsonConvert.SerializeObject(fieldReport);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json"
-            );
+        return await response.Content.ReadFromJsonAsync<FieldReport>();
+    }
 
-        using var response = await _httpClient.PostAsync("api/fieldreport", content);
-        return fieldReport;
+    public async Task<bool> UpdateReportAsync(FieldReport report)
+    {
+        if (report == null || report.ReportID <= 0)
+            return false;
+
+        using var response = await _httpClient.PutAsJsonAsync(
+            $"api/fieldreport/{report.ReportID}", report);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> DeleteReportAsync(int id)
+    {
+        if (id <= 0)
+            return false;
+
+        using var response = await _httpClient.DeleteAsync(
+            $"api/fieldreport/{id}");
+
+        return response.IsSuccessStatusCode;
     }
 
     public async Task<IEnumerable<Material>> GetMaterialsAsync()
