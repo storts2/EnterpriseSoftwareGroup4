@@ -19,8 +19,6 @@ else
                     <th scope="col">Material</th>
                     <th scope="col">Name</th>
                     <th scope="col">Cateogory</th>
-                    <th scope="col">Quantity</th>
-                    <th scope="col">Price</th>
                     <th scope="col">Actions</th>
                 </tr>
             </thead>
@@ -31,8 +29,6 @@ else
                         <td>@item.MaterialID</td>
                         <td>@item.Name</td>
                         <td>@item.Category</td>
-                        <td>@item.Quantity</td>
-                        <td>@item.Price</td>
                         <td>
                             <a asp-action="Details" asp-route-id="@item.MaterialID">Details</a>
                             <a asp-action="Edit" asp-route-id="@item.MaterialID">Edit</a>
