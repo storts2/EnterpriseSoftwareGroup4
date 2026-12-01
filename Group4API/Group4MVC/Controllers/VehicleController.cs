@@ -89,13 +89,59 @@ namespace Group4MVC.Controllers
                 return View(vehicle);
             }
         }
-        public async Task<IActionResult> DeleteVehicle(int Id)
+        [HttpGet]
+        public async Task<IActionResult> DeleteVehicle(int id)
         {
-            await _apiService.DeleteVehicleAsync(Id);
+            if (id <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
 
-            IEnumerable<Vehicle>? vehicle = await _apiService.GetAllVehiclesAsync();
+            // Retrieve ONE vehicle, not the entire list.
+            Vehicle? vehicle =
+                await _apiService.GetVehiclesByIdAsync(id);
 
+            if (vehicle == null)
+            {
+                return NotFound("Vehicle not found.");
+            }
+
+            // Pass the individual vehicle to the view.
             return View(vehicle);
+        }
+
+        [HttpPost]
+        [ActionName("DeleteVehicle")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteVehicleConfirmed(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
+
+            try
+            {
+                bool deleted =
+                    await _apiService.DeleteVehicleAsync(id);
+
+                if (!deleted)
+                {
+                    return NotFound("Vehicle not found.");
+                }
+
+                TempData["Success"] =
+                    "Vehicle deleted successfully.";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException)
+            {
+                TempData["Error"] =
+                    "Unable to delete the vehicle. Check the API logs.";
+
+                return RedirectToAction(nameof(Index));
+            }
         }
     }
 }
