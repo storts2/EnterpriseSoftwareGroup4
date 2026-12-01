@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Vehicle>
+
+<table class="table table-bordered">
+    <thead>
+        <th>Vehicle Id</th>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Year</th>
+        <th>Edit Vehicle</th>
+        <th>Add/Delete Vehicle</th>
+    </thead>
+
+    <tbody>
+        @foreach(var vehicle in Model)
+        {
+            <tr>
+                <td>@vehicle.VehicleId</td>
+                <td>@vehicle.Make</td>
+                <td>@vehicle.Model</td>
+                <td>@vehicle.Year</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" asp-controller="Vehicle" asp-action="UpdateVehicle">Edit</a>
+                </td>
+                <td>
+                    <a class="btn btn-warning btn-sm" asp-controller="Vehicle" asp-action="CreateVehicle">Add</a>
+                    <a class="btn btn-warning btn-sm" asp-controller="Vehicle" asp-action="DeleteVehicle">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

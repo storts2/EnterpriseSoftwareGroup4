@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Tools>
+
+<table class="table table-bordered">
+    <thead>
+        <th>Tool Id</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Brand</th>
+        <th>Quantity</th>
+        <th>Edit Tool</th>
+        <th>Add/Delete</th>
+    </thead>
+
+    <tbody>
+        @foreach (var tool in Model)
+        {
+            <tr>
+                <td>@tool.ToolId</td>
+                <td>@tool.Name</td>
+                <td>@tool.Description</td>
+                <td>@tool.Category</td>
+                <td>@tool.Brand</td>
+                <td>@tool.Quantity</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" asp-controller="Tool" asp-action="UpdateTool">Edit</a>
+                </td>
+                <td>
+                    <a class="btn btn-warning btn-sm" asp-controller="Tool" asp-action="CreateTool">Add</a>
+                    <a class="btn btn-warning btn-sm" asp-controller="Tool" asp-action="DeleteTool">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
