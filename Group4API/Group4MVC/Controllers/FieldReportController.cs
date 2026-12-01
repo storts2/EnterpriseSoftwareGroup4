@@ -43,6 +43,7 @@ namespace Group4MVC.Controllers
             return View();
         }
 
+        /* 
         [HttpPost]
         public async Task<IActionResult> Create(FieldReportController fieldReport)
         {
@@ -61,5 +62,6 @@ namespace Group4MVC.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        */
     }
 }
