@@ -435,50 +435,34 @@ public class ApiService : IApiService
         return new List<Material>();
     }
 
-    public async Task<Material> GetMaterialByIdAsync(int id)
+    public async Task<Material?> GetMaterialByIdAsync(int id)
     {
-        var response = await _httpClient.GetAsync("api/material/{id}");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Material>(jsonString);
-        }
-        return null;
+        using var response = await _httpClient.GetAsync($"api/material/{id}");
+
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            return null;
+
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<Material>();
     }
 
-    public async Task<Material> CreateMaterialAsync(Material material)
+    public async Task<Material?> CreateMaterialAsync(Material material)
     {
-        if (material == null)
-        {
+        using var response = await _httpClient.PostAsJsonAsync("api/material", material);
+
+        if (!response.IsSuccessStatusCode)
             return null;
-        }
 
-        var jsonString = JsonConvert.SerializeObject(material);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json"
-            );
-
-        using var response = await _httpClient.PostAsync("api/material", content);
-        return material;
+        return await response.Content.ReadFromJsonAsync<Material>();
     }
 
     public async Task<bool> EditMaterialAsync(Material material)
     {
-        if (material.MaterialID <= 0 || material == null)
-        {
+        if (material == null || material.MaterialID <= 0)
             return false;
-        }
 
-        var jsonString = JsonConvert.SerializeObject(material);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json");
-
-        using var response = await _httpClient.PutAsync(
-            $"api/material/{material.MaterialID}", content);
+        using var response = await _httpClient.PutAsJsonAsync(
+            $"api/material/{material.MaterialID}", material);
 
         return response.IsSuccessStatusCode;
     }

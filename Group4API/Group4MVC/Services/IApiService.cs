@@ -60,8 +60,8 @@ public interface IApiService
 
     // Material methods - Nabeel
     Task<IEnumerable<Material>> GetMaterialsAsync();
-    Task<Material> GetMaterialByIdAsync(int id);
-    Task<Material> CreateMaterialAsync(Material material);
+    Task<Material?> GetMaterialByIdAsync(int id);
+    Task<Material?> CreateMaterialAsync(Material material);
     Task<bool> EditMaterialAsync(Material material);
     Task<bool> DeleteMaterialAsync(Material material);
 }
