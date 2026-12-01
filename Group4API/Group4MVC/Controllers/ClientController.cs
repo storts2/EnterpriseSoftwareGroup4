@@ -26,9 +26,10 @@ namespace Group4MVC.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Update()
+        public async Task<IActionResult> Update(int id)
         {
-            return View();
+            var client = await _apiService.GetClientByIdAsync(id);
+            return View(client);
         }
 
 
