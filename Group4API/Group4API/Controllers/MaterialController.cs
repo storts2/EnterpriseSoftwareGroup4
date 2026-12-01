@@ -43,30 +43,29 @@ namespace Group4API.Controllers
             return CreatedAtAction(nameof(GetById), new { id = newMaterial.MaterialID }, newMaterial);
         }
 
-        [HttpPut]
-        public ActionResult<Material> Put(int id)
+        [HttpPut("{id:int}")]
+        public IActionResult Put(int id, [FromBody] Material material)
         {
-            var material = _repo.GetMaterialById(id);
+            if (id != material.MaterialID)
+                return BadRequest();
 
-            if (material != null)
-            {
-                _repo.EditMaterial(material);
-                return Ok(material);
-            }
-            return NotFound();
+            if (_repo.GetMaterialById(id) == null)
+                return NotFound();
+
+            _repo.EditMaterial(material);
+            return NoContent();
         }
 
-        [HttpPut("{id}")]
-        public ActionResult<Material> Delete(int id)
+        [HttpDelete("{id:int}")]
+        public IActionResult Delete(int id)
         {
             var material = _repo.GetMaterialById(id);
 
-            if (material != null)
-            {
-                _repo.DeleteMaterial(material);
-                return Ok(material);
-            }
-            return NotFound();
+            if (material == null)
+                return NotFound();
+
+            _repo.DeleteMaterial(material);
+            return NoContent();
         }
     }
 }
