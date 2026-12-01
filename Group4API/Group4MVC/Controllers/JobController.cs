@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Group4MVC.Controllers;
 
+// Made By Matthew
 public class JobController : Controller
 {
     private readonly IApiService _apiService;
@@ -43,7 +44,7 @@ public class JobController : Controller
 
             Vehicles = vehicles
                 .Where(v => job.VehicleIds.Contains(v.VehicleId))
-                .Select(v => v.Make)
+                .Select(v => v.Model)
                 .ToList()
 
         }).ToList();

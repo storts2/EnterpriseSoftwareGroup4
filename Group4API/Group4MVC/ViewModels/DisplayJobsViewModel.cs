@@ -2,6 +2,7 @@
 
 namespace Group4MVC.ViewModels;
 
+// Made by Matthew
 public class DisplayJobsViewModel
 {
     public Job Job { get; set; } = new Job();
