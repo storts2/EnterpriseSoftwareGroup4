@@ -13,6 +13,7 @@
             <th>Payment Direction</th>
             <th>Payment Amount</th>
             <th>Payment Date</th>
+            <th>Payment Category</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -24,12 +25,17 @@
                 <td>@payment.PaymentDirection</td>
                 <td>@payment.PaymentAmount</td>
                 <td>@payment.PaymentDate</td>
+                <td>@payment.PaymentCategory</td>
                 <td>
                     <a asp-action="Details" asp-route-id="@payment.PaymentID" class="btn btn-info">Details</a>
                     <a asp-action="Update" asp-route-id="@payment.PaymentID" class="btn btn-warning">Update</a>
-                    <a asp-action="Delete" asp-route-id="@payment.PaymentID" class="btn btn-danger">Delete</a>
+                    <form asp-action="Delete" asp-route-id="@payment.PaymentID" method="post">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
                 </td>
             </tr>
         }
     </tbody>
 </table>
+
+<a asp-action="Create" class="btn btn-primary">Create New Payment</a>
