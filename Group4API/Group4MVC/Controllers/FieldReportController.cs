@@ -61,7 +61,5 @@ namespace Group4MVC.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
-
     }
 }

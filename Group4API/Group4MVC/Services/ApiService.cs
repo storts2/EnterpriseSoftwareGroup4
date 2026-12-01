@@ -49,6 +49,17 @@ public class ApiService : IApiService
         return null;
     }
 
+    public async Task<Job> UpdateJobAsync(Job job)
+    {
+        var response = await _httpClient.PutAsJsonAsync("api/job", job);
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Job>(jsonString);
+        }
+        return null;
+    }
+
     public async Task<bool> DeleteJobByIdAsync(int id)
     {
         var response = await _httpClient.DeleteAsync($"api/job/{id}");

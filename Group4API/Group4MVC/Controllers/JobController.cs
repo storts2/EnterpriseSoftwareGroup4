@@ -91,6 +91,7 @@ public class JobController : Controller
         return View(viewModel);
     }
 
+    [HttpPost]
     public async Task<IActionResult> Update(CreateJobViewModel viewModel)
     {
         Job job = viewModel.Job;
@@ -99,7 +100,9 @@ public class JobController : Controller
         job.ToolIds = viewModel.SelectedToolIds;
         job.VehicleIds = viewModel.SelectedVehicleIds;
 
-        // await _apiService
+        await _apiService.UpdateJobAsync(job);
+
+        return RedirectToAction("Index");
     }
 
     public async Task<IActionResult> Delete(int id)
