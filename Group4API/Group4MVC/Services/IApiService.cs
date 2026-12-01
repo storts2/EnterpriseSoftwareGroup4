@@ -51,7 +51,7 @@ public interface IApiService
     Task<Vehicle?> GetVehiclesByIdAsync(int Id);
     Task<Vehicle> CreateVehiclesAsync(Vehicle vehicle);
     Task<bool> DeleteVehicleAsync(int Id);
-    Task<Vehicle> UpdateVehicleAsync(int Id);
+    Task<Vehicle> UpdateVehicleAsync(Vehicle vehicle);
 
     // Field Report methods - Nabeel
     Task<IEnumerable<FieldReport>> GetReportAsync();
