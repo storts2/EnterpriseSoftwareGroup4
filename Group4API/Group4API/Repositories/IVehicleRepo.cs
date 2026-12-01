@@ -9,6 +9,7 @@ namespace Group4API.Repositories
         IEnumerable<Vehicle> GetAll();
         Vehicle GetVehicleById(int Id);
         Vehicle AddVehicle(Vehicle vehicle);
+        Vehicle UpdateVehicle(int Id, Vehicle vehicle);
         void DeleteVehicle(int Id);
     }
 }
