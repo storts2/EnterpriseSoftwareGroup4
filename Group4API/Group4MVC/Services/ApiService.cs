@@ -346,10 +346,22 @@ public class ApiService : IApiService
 
     public async Task<Vehicle> CreateVehiclesAsync(Vehicle vehicle)
     {
-        var response = await _httpClient.PostAsJsonAsync("api/vehicle", vehicle);
+        using var response =
+            await _httpClient.PostAsJsonAsync("api/vehicle", vehicle);
 
-        var jsonString = await response.Content.ReadAsStringAsync();
-        return JsonConvert.DeserializeObject<Vehicle>(jsonString);
+        var jsonString =
+            await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new HttpRequestException(
+                $"Failed to create vehicle. " +
+                $"HTTP {(int)response.StatusCode}: {jsonString}");
+        }
+
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString)
+            ?? throw new InvalidOperationException(
+                "API returned an invalid vehicle response.");
     }
 
     public async Task<bool> DeleteVehicleAsync(int id)
@@ -361,12 +373,20 @@ public class ApiService : IApiService
 
     public async Task<IEnumerable<Vehicle>?> GetAllVehiclesAsync()
     {
-        using var response = await _httpClient.GetAsync("api/vehicle");
+        using var response =
+            await _httpClient.GetAsync("api/vehicle");
 
-        var jsonString = await response.Content.ReadAsStringAsync();
+        var jsonString =
+            await response.Content.ReadAsStringAsync();
 
-        return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString)
-            ?? new List<Vehicle>();
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new HttpRequestException(
+                $"API error {(int)response.StatusCode}: {jsonString}");
+        }
+
+        return JsonConvert.DeserializeObject<List<Vehicle>>(jsonString)
+               ?? new List<Vehicle>();
     }
 
     public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
@@ -378,7 +398,7 @@ public class ApiService : IApiService
 
     public async Task<Vehicle> UpdateVehicleAsync(Vehicle vehicle)
     {
-        using var response = await _httpClient.PutAsJsonAsync("api/vehicle", vehicle);
+        using var response = await _httpClient.PutAsJsonAsync($"api/vehicle/{vehicle.VehicleId}", vehicle);
         var jsonString = await response.Content.ReadAsStringAsync();
         return JsonConvert.DeserializeObject<Vehicle>(jsonString);
     }
