@@ -38,11 +38,23 @@ namespace Group4MVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
         public async Task<IActionResult> UpdateVehicle(int Id)
         {
-            Vehicle vehicle = await _apiService.GetVehiclesByIdAsync(Id);
+            if (Id <= 0)
+            {
+                return BadRequest();
+            }
 
-            return RedirectToAction(nameof(Index));
+            Vehicle? vehicle =
+                await _apiService.GetVehiclesByIdAsync(Id);
+
+            if (vehicle == null)
+            {
+                return NotFound();
+            }
+
+            return View(vehicle);
         }
 
         public async Task<IActionResult> DeleteVehicle(int Id)

@@ -48,7 +48,7 @@ namespace Group4API.Repositories
         {
             var existingVehicle = _context.Vehicles.Find(Id);
             existingVehicle.Make = vehicle.Make;
-            existingVehicle.Model = existingVehicle.Model;
+            existingVehicle.Model = vehicle.Model;
             existingVehicle.Year = vehicle.Year;
             _context.SaveChanges();
             return existingVehicle;
