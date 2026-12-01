@@ -20,6 +20,6 @@
     <dd class="col-sm-9">@(Model.QuotaComplete ? "Yes" : "No")</dd>
 </dl>
 <form asp-action="Delete" asp-route-id="@Model.ReportID" method="post">
-    <button type="submit" class="btn btn-danger">Delete Material</button>
+    <button type="submit" class="btn btn-danger">Delete Report</button>
     <a asp-action="Details" asp-route-id="@Model.ReportID" class="btn btn-outline">Cancel</a>
 </form>
