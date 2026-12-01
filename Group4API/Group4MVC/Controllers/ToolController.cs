@@ -98,25 +98,6 @@ namespace Group4MVC.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddTool(Tools tool)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View("AddTool", tool);
-            }
-
-            bool success = await _apiService.CreateToolsAsync(tool);
-            if (!success)
-            {
-                ModelState.AddModelError("", "Tool creation cannot happen.");
-                return View("AddTool", tool);
-            }
-
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateTool(int Id, Tools tool)
         {
             if (Id <= 0 || Id != tool.ToolId)
