@@ -64,11 +64,4 @@ public interface IApiService
     Task<Material> CreateMaterialAsync(Material material);
     Task<bool> EditMaterialAsync(Material material);
     Task<bool> DeleteMaterialAsync(Material material);
-
-    // Warehouse methods - Nabeel
-    Task<IEnumerable<Warehouse>> ShowShelvesAsync();
-    Task<Warehouse> GetShelfByIdAsync(int id);
-    Task<IEnumerable<Warehouse>> GetEmptyShelvesAsync();
-    Task<bool> UpdateShelfAsync(Warehouse shelf);
-    Task<bool> ReserveShelfAsync(Warehouse shelf);
 }

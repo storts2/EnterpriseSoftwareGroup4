@@ -267,31 +267,6 @@ namespace Group4API.Migrations
                     b.ToTable("Vehicles");
                 });
 
-            modelBuilder.Entity("Group4API.Models.Warehouse", b =>
-                {
-                    b.Property<int>("ShelfID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShelfID"));
-
-                    b.Property<bool>("Empty")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Filled")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Reserved")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("StoredItem")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("ShelfID");
-
-                    b.ToTable("Warehouses");
-                });
-
             modelBuilder.Entity("Group4API.Models.FieldReport", b =>
                 {
                     b.HasOne("Group4API.Models.Employee", "EmployeeID")
