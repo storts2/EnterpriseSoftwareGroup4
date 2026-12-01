@@ -27,7 +27,7 @@
                 <td>@payment.PaymentDate</td>
                 <td>@payment.PaymentCategory</td>
                 <td>
-                    <a asp-action="Details" asp-route-id="@payment.PaymentID" class="btn btn-info">Details</a>
+                    @*<a asp-action="Details" asp-route-id="@payment.PaymentID" class="btn btn-info">Details</a>*@
                     <a asp-action="Update" asp-route-id="@payment.PaymentID" class="btn btn-warning">Update</a>
                     <form asp-action="Delete" asp-route-id="@payment.PaymentID" method="post">
                         <button type="submit" class="btn btn-danger">Delete</button>

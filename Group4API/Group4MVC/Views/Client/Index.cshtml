@@ -27,8 +27,8 @@
                 <td>@client.Email</td>
                 <td>@client.Address</td>
                 <td>
-                    <a asp-action="Details" asp-route-id="@client.ClientId">Details</a> |
-                    <a asp-action="Update" asp-route-id="@client.ClientId">Update</a> |
+                    @*<a asp-action="Details" asp-route-id="@client.ClientId" class="btn btn-info">Details</a>*@
+                    <a asp-action="Update" asp-route-id="@client.ClientId" class="btn btn-warning">Update</a>
                     <form asp-action="Delete" asp-route-id="@client.ClientId" method="post">
                         <button type="submit" class="btn btn-danger">Delete</button>
                     </form>
