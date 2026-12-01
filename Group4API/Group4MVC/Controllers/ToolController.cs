@@ -1,6 +1,7 @@
 ﻿using Group4API.Models;
 using Group4MVC.Services;
 using Microsoft.AspNetCore.Mvc;
+using Group4MVC.ViewModels;
 
 namespace Group4MVC.Controllers
 {
@@ -21,7 +22,61 @@ namespace Group4MVC.Controllers
         [HttpGet]
         public IActionResult AddTool()
         {
-            return View();
+            return View(new AddToolViewModel());
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddTool(AddToolViewModel form)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View("AddTool", form);
+            }
+
+            var tool = new Tools
+            {
+                Name = form.Name!.Trim(),
+                Description = form.Description!.Trim(),
+                Category = form.Category!.Trim(),
+                Brand = form.Brand!.Trim(),
+                Quantity = form.Quantity!.Value
+            };
+
+            try
+            {
+                bool success =
+                    await _apiService.CreateToolsAsync(tool);
+
+                if (!success)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Unable to save the tool. " +
+                        "Please check the details and try again.");
+
+                    return View("AddTool", form);
+                }
+
+                TempData["Success"] =
+                    "Tool added successfully.";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Unable to contact the API. " +
+                    "Please check that it is running.");
+            }
+            catch (TaskCanceledException)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "The tool request timed out. Please try again.");
+            }
+
+            return View("AddTool", form);
         }
         [HttpGet]
         public async Task<IActionResult> UpdateTool(int Id)
