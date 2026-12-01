@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Group4API.Migrations
 {
     [DbContext(typeof(JobManagementDbContext))]
-    [Migration("20261201034450_Migration2")]
-    partial class Migration2
+    [Migration("20261201044359_removedWarehouse")]
+    partial class removedWarehouse
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -268,31 +268,6 @@ namespace Group4API.Migrations
                     b.HasKey("VehicleId");
 
                     b.ToTable("Vehicles");
-                });
-
-            modelBuilder.Entity("Group4API.Models.Warehouse", b =>
-                {
-                    b.Property<int>("ShelfID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShelfID"));
-
-                    b.Property<bool>("Empty")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Filled")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Reserved")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("StoredItem")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("ShelfID");
-
-                    b.ToTable("Warehouses");
                 });
 
             modelBuilder.Entity("Group4API.Models.FieldReport", b =>

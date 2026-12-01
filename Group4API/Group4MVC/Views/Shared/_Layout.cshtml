@@ -62,6 +62,46 @@
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#"
+                               id="reportDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Field Report
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="reportDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="FieldReport" asp-action="Index">
+                                        All Reports
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="FieldReport" asp-action="Create">
+                                        Create Report
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="materialsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Material
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="materialsDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Material" asp-action="Index">
+                                        All Materials
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Material" asp-action="Create">
+                                        Create Materials
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
                                id="jobsDropdown" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">
                                 Vehicles

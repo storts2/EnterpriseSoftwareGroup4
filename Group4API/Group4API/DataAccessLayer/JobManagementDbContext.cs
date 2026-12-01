@@ -27,7 +27,5 @@ namespace Group4API.DataAccessLayer
         public DbSet<Tools> Tools { get; set; }
 
         public DbSet<Vehicle> Vehicles { get; set; }
-
-        public DbSet<Warehouse> Warehouses { get; set; }
     }
 }
