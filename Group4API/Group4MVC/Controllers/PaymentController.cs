@@ -19,25 +19,37 @@ namespace Group4MVC.Controllers
             return View(payments);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Update()
+        {
+            return View();
+        }
+
+        [HttpPost]
         public async Task<IActionResult> Create(Payment payment)
         {
             await _apiService.CreatePaymentAsync(payment);
-            var payments = await _apiService.GetAllPaymentsAsync();
-            return View("Index", payments);
+            return RedirectToAction("Index");
         }
 
+        [HttpPost]
         public async Task<IActionResult> Update(Payment payment)
         {
             await _apiService.UpdatePaymentAsync(payment);
-            var payments = await _apiService.GetAllPaymentsAsync();
-            return View("Index", payments);
+            return RedirectToAction("Index");
         }
 
+        [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
             await _apiService.DeletePaymentByIdAsync(id);
-            var payments = await _apiService.GetAllPaymentsAsync();
-            return View("Index", payments);
+            return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Details(int id)

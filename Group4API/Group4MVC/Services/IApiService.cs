@@ -47,11 +47,11 @@ public interface IApiService
     Task<bool> UpdateToolAsync(int Id, Tools tool);
 
     // Vehicle methods - Haseeb
-    Task<IEnumerable<Vehicle>> GetAllVehiclesAsync();
-    Task<Vehicle> GetVehiclesByIdAsync(int Id);
-    Task<bool> CreateVehiclesAsync(Vehicle vehicle);
+    Task<IEnumerable<Vehicle>?> GetAllVehiclesAsync();
+    Task<Vehicle?> GetVehiclesByIdAsync(int Id);
+    Task<Vehicle> CreateVehiclesAsync(Vehicle vehicle);
     Task<bool> DeleteVehicleAsync(int Id);
-    Task<bool> UpdateVehicleAsync(int Id, Vehicle vehicle);
+    Task<Vehicle> UpdateVehicleAsync(int Id);
 
     // Field Report methods - Nabeel
     Task<IEnumerable<FieldReport>> GetReportAsync();

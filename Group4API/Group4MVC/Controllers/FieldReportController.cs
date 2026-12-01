@@ -1,6 +1,7 @@
 ﻿using Group4API.Models;
 using Group4MVC.Services;
 using Microsoft.AspNetCore.Mvc;
+using Group4API.Models;
 
 namespace Group4MVC.Controllers
 {
