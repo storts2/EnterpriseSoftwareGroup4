@@ -1,5 +1,30 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Group4API.Models.FieldReport
 @{
+    ViewData["Title"] = "Create Field Report";
 }
+
+<h1>Create Field Report</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="Date" class="form-label">Report Date</label>
+        <input asp-for="Date" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="EmployeeID.EmployeeId" class="form-label">Employee ID</label>
+        <input asp-for="EmployeeID.EmployeeId" type="number" min="1" required class="form-control" />
+        <span asp-validation-for="EmployeeID.EmployeeId" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-2">
+        <input asp-for="Arrived" class="form-check-input" />
+        <label asp-for="Arrived" class="form-check-label">Employee Arrived</label>
+    </div>
+    <div class="form-check mb-2">
+        <input asp-for="QuotaComplete" class="form-check-input" />
+        <label asp-for="QuotaComplete" class="form-check-label">Quota Complete</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Field Report</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back To List</a>
+</form>

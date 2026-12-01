@@ -344,59 +344,9 @@ public class ApiService : IApiService
         return response.IsSuccessStatusCode;
     }
 
-    public async Task<bool> CreateVehiclesAsync(Vehicle vehicle)
+    public async Task<Vehicle> CreateVehiclesAsync(Vehicle vehicle)
     {
-        if (vehicle == null)
-        {
-            return false;
-        }
-
-        var jsonString = JsonConvert.SerializeObject(vehicle);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json"
-            );
-
-        using var response = await _httpClient.PostAsync("api/vehicle", content);
-        return response.IsSuccessStatusCode;
-    }
-
-    public async Task<bool> DeleteVehicleAsync(int id)
-    {
-        if (id <= 0)
-        {
-            return false;
-        }
-
-        using var response = await _httpClient.DeleteAsync(
-            $"api/vehicle/{id}"
-            );
-
-        return response.IsSuccessStatusCode;
-    }
-
-    public async Task<IEnumerable<Vehicle>?> GetAllVehiclesAsync()
-    {
-        using var response = await _httpClient.GetAsync("api/vehicle");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString)
-                ?? new List<Vehicle>();
-        }
-
-        return new List<Vehicle>();
-    }
-
-    public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
-    {
-        if (Id <= 0)
-        {
-            return null;
-        }
-
-        using var response = await _httpClient.GetAsync($"api/vehicle/{Id}");
+        var response = await _httpClient.PostAsJsonAsync("api/vehicle", vehicle);
         if (response.IsSuccessStatusCode)
         {
             var jsonString = await response.Content.ReadAsStringAsync();
@@ -405,23 +355,47 @@ public class ApiService : IApiService
         return null;
     }
 
-    public async Task<bool> UpdateVehicleAsync(int Id, Vehicle vehicle)
+    public async Task<bool> DeleteVehicleAsync(int id)
     {
-        if (Id <= 0 || vehicle == null)
-        {
-            return false;
-        }
-
-        var jsonString = JsonConvert.SerializeObject(vehicle);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json");
-
-        using var response = await _httpClient.PutAsync(
-            $"api/vehicle/{Id}", content);
+        var response = await _httpClient.DeleteAsync($"api/vehicle/{id}");
 
         return response.IsSuccessStatusCode;
+    }
+
+    public async Task<IEnumerable<Vehicle>?> GetAllVehiclesAsync()
+    {
+        using var response = await _httpClient.GetAsync("api/vehicle");
+
+        var jsonString = await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+        return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString)
+            ?? new List<Vehicle>();
+    }
+
+    public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
+    {
+        var response = await _httpClient.GetAsync($"api/vehicle/{Id}");
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
+        }
+        return null;
+    }
+
+    public async Task<Vehicle> UpdateVehicleAsync(Vehicle vehicle)
+    {
+        var response = await _httpClient.PutAsJsonAsync("api/vehicle", vehicle);
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
+        }
+        return null;
     }
 
     // Field Report, Material, and Warehouse API Service by Nabeel

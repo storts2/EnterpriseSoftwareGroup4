@@ -15,8 +15,6 @@ namespace Group4API.Models
 
         public int Quantity { get; set; }
 
-        public List<int> StorageLocation { get; set; }
-
         public double Price { get; set; }
     }
 }

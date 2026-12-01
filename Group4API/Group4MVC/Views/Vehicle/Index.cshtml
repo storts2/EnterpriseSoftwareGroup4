@@ -1,5 +1,13 @@
 ﻿@model IEnumerable<Vehicle>
 
+<h2>All Vehicles</h2>
+
+<a asp-controller="Vehicle"
+   asp-action="AddVehicle"
+   class="btn btn-success mb-3">
+    Add Vehicle
+</a>
+
 <table class="table table-bordered">
     <thead>
         <th>Vehicle Id</th>
@@ -11,7 +19,7 @@
     </thead>
 
     <tbody>
-        @foreach(var vehicle in Model)
+        @foreach(var vehicle in Model ?? Enumerable.Empty<Vehicle>())
         {
             <tr>
                 <td>@vehicle.VehicleId</td>
@@ -22,7 +30,6 @@
                     <a class="btn btn-warning btn-sm" asp-controller="Vehicle" asp-action="UpdateVehicle">Edit</a>
                 </td>
                 <td>
-                    <a class="btn btn-warning btn-sm" asp-controller="Vehicle" asp-action="CreateVehicle">Add</a>
                     <a class="btn btn-warning btn-sm" asp-controller="Vehicle" asp-action="DeleteVehicle">Delete</a>
                 </td>
             </tr>
