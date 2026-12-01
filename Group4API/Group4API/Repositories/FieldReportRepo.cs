@@ -32,5 +32,33 @@ namespace Group4API.Repositories
         {
             return _context.FieldReport.FirstOrDefault(f => f.ReportID == id);
         }
+
+        public bool UpdateReport(FieldReport report)
+        {
+            var existingReport = _context.FieldReport.Find(report.ReportID);
+
+            if (existingReport == null)
+                return false;
+
+            existingReport.Date = report.Date;
+            existingReport.Arrived = report.Arrived;
+            existingReport.QuotaComplete = report.QuotaComplete;
+            existingReport.EmployeeId = report.EmployeeId;
+
+            _context.SaveChanges();
+            return true;
+        }
+
+        public bool DeleteReport(int id)
+        {
+            var report = _context.FieldReport.Find(id);
+
+            if (report == null)
+                return false;
+
+            _context.FieldReport.Remove(report);
+            _context.SaveChanges();
+            return true;
+        }
     }
 }

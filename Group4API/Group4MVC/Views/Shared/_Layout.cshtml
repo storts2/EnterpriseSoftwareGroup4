@@ -62,12 +62,52 @@
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#"
-                               id="jobsDropdown" role="button"
+                               id="reportDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Field Report
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="reportDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="FieldReport" asp-action="Index">
+                                        All Reports
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="FieldReport" asp-action="Create">
+                                        Create Report
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="materialsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Material
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="materialsDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Material" asp-action="Index">
+                                        All Materials
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Material" asp-action="Create">
+                                        Create Materials
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="vehiclesDropdown" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">
                                 Vehicles
                             </a>
 
-                            <ul class="dropdown-menu" aria-labelledby="jobsDropdown">
+                            <ul class="dropdown-menu" aria-labelledby="vehiclesDropdown">
                                 <li>
                                     <a class="dropdown-item" asp-controller="Vehicle" asp-action="Index">
                                         All Vehicles
@@ -76,6 +116,27 @@
                                 <li>
                                     <a class="dropdown-item" asp-controller="Vehicle" asp-action="AddVehicle">
                                         Create Vehicle
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="toolsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Tools
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Tool" asp-action="Index">
+                                        All Tools
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Tool" asp-action="AddTool">
+                                        Create Tool
                                     </a>
                                 </li>
                             </ul>

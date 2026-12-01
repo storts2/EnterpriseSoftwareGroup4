@@ -8,6 +8,7 @@ namespace Group4API.Repositories
         IEnumerable<Tools> GetAllTools();
         Tools GetToolById(int Id);
         Tools AddTool(Tools tool);
+        Tools UpdateTool(int Id, Tools tool);
         void DeleteTool(int Id);
     }
 }

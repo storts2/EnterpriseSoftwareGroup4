@@ -55,20 +55,15 @@ public interface IApiService
 
     // Field Report methods - Nabeel
     Task<IEnumerable<FieldReport>> GetReportAsync();
-    Task<FieldReport> GetReportByIdAsync(int id);
-    Task<FieldReport> AddNewReportAsync(FieldReport fieldReport);
+    Task<FieldReport?> GetReportByIdAsync(int id);
+    Task<FieldReport?> AddNewReportAsync(FieldReport fieldReport);
+    Task<bool> UpdateReportAsync(FieldReport report);
+    Task<bool> DeleteReportAsync(int id);
 
     // Material methods - Nabeel
     Task<IEnumerable<Material>> GetMaterialsAsync();
-    Task<Material> GetMaterialByIdAsync(int id);
-    Task<Material> CreateMaterialAsync(Material material);
+    Task<Material?> GetMaterialByIdAsync(int id);
+    Task<Material?> CreateMaterialAsync(Material material);
     Task<bool> EditMaterialAsync(Material material);
     Task<bool> DeleteMaterialAsync(Material material);
-
-    // Warehouse methods - Nabeel
-    Task<IEnumerable<Warehouse>> ShowShelvesAsync();
-    Task<Warehouse> GetShelfByIdAsync(int id);
-    Task<IEnumerable<Warehouse>> GetEmptyShelvesAsync();
-    Task<bool> UpdateShelfAsync(Warehouse shelf);
-    Task<bool> ReserveShelfAsync(Warehouse shelf);
 }

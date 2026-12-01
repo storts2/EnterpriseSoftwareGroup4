@@ -63,5 +63,69 @@ namespace Group4MVC.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var report = await _apiService.GetReportByIdAsync(id);
+
+            if (report == null)
+                return NotFound();
+
+            return View(report);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, FieldReport report)
+        {
+            if (id <= 0 || id != report.ReportID)
+                return BadRequest("The report IDs do not match.");
+
+            if (!ModelState.IsValid)
+                return View(report);
+
+            bool updated = await _apiService.UpdateReportAsync(report);
+
+            if (!updated)
+            {
+                ModelState.AddModelError("",
+                    "The report could not be updated. Check that the report and employee still exist.");
+                return View(report);
+            }
+
+            return RedirectToAction(nameof(Details), new { id = report.ReportID });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var report = await _apiService.GetReportByIdAsync(id);
+
+            if (report == null)
+                return NotFound();
+
+            return View(report);
+        }
+
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            if (id <= 0)
+                return BadRequest("Invalid report ID.");
+
+            bool deleted = await _apiService.DeleteReportAsync(id);
+
+            if (deleted)
+                return RedirectToAction(nameof(Index));
+
+            var report = await _apiService.GetReportByIdAsync(id);
+
+            if (report == null)
+                return NotFound();
+
+            ModelState.AddModelError("", "The report could not be deleted.");
+            return View("Delete", report);
+        }
     }
 }

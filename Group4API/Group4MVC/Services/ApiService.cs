@@ -3,9 +3,6 @@ using Newtonsoft.Json;
 using System.Text;
 
 namespace Group4MVC.Services;
-
-// Made by Matthew
-
 public class ApiService : IApiService
 {
     private readonly HttpClient _httpClient;
@@ -349,56 +346,61 @@ public class ApiService : IApiService
 
     public async Task<Vehicle> CreateVehiclesAsync(Vehicle vehicle)
     {
-        var response = await _httpClient.PostAsJsonAsync("api/vehicle", vehicle);
-        if (response.IsSuccessStatusCode)
+        using var response =
+            await _httpClient.PostAsJsonAsync("api/vehicle", vehicle);
+
+        var jsonString =
+            await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
         {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
+            throw new HttpRequestException(
+                $"Failed to create vehicle. " +
+                $"HTTP {(int)response.StatusCode}: {jsonString}");
         }
-        return null;
+
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString)
+            ?? throw new InvalidOperationException(
+                "API returned an invalid vehicle response.");
     }
 
     public async Task<bool> DeleteVehicleAsync(int id)
     {
-        var response = await _httpClient.DeleteAsync($"api/vehicle/{id}");
+        using var response = await _httpClient.DeleteAsync($"api/vehicle/{id}");
 
         return response.IsSuccessStatusCode;
     }
 
     public async Task<IEnumerable<Vehicle>?> GetAllVehiclesAsync()
     {
-        using var response = await _httpClient.GetAsync("api/vehicle");
+        using var response =
+            await _httpClient.GetAsync("api/vehicle");
 
-        var jsonString = await response.Content.ReadAsStringAsync();
+        var jsonString =
+            await response.Content.ReadAsStringAsync();
 
         if (!response.IsSuccessStatusCode)
         {
-            return null;
+            throw new HttpRequestException(
+                $"API error {(int)response.StatusCode}: {jsonString}");
         }
-        return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString)
-            ?? new List<Vehicle>();
+
+        return JsonConvert.DeserializeObject<List<Vehicle>>(jsonString)
+               ?? new List<Vehicle>();
     }
 
     public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
     {
         var response = await _httpClient.GetAsync($"api/vehicle/{Id}");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
-        }
-        return null;
+        var jsonString = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString);
     }
 
     public async Task<Vehicle> UpdateVehicleAsync(Vehicle vehicle)
     {
-        var response = await _httpClient.PutAsJsonAsync("api/vehicle", vehicle);
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
-        }
-        return null;
+        using var response = await _httpClient.PutAsJsonAsync($"api/vehicle/{vehicle.VehicleId}", vehicle);
+        var jsonString = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString);
     }
 
     // Field Report, Material, and Warehouse API Service by Nabeel
@@ -413,33 +415,50 @@ public class ApiService : IApiService
         return new List<FieldReport>();
     }
 
-    public async Task<FieldReport> GetReportByIdAsync(int id)
+    public async Task<FieldReport?> GetReportByIdAsync(int id)
     {
-        var response = await _httpClient.GetAsync("api/fieldreport/{id}");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<FieldReport>(jsonString);
-        }
-        return null;
+        using var response = await _httpClient.GetAsync($"api/fieldreport/{id}");
+
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            return null;
+
+        response.EnsureSuccessStatusCode();
+
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<FieldReport>(json);
     }
 
-    public async Task<FieldReport> AddNewReportAsync(FieldReport fieldReport)
+    public async Task<FieldReport?> AddNewReportAsync(FieldReport fieldReport)
     {
-        if (fieldReport == null)
-        {
+        using var response = await _httpClient.PostAsJsonAsync(
+            "api/fieldreport", fieldReport);
+
+        if (!response.IsSuccessStatusCode)
             return null;
-        }
 
-        var jsonString = JsonConvert.SerializeObject(fieldReport);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json"
-            );
+        return await response.Content.ReadFromJsonAsync<FieldReport>();
+    }
 
-        using var response = await _httpClient.PostAsync("api/fieldreport", content);
-        return fieldReport;
+    public async Task<bool> UpdateReportAsync(FieldReport report)
+    {
+        if (report == null || report.ReportID <= 0)
+            return false;
+
+        using var response = await _httpClient.PutAsJsonAsync(
+            $"api/fieldreport/{report.ReportID}", report);
+
+        return response.IsSuccessStatusCode;
+    }
+
+    public async Task<bool> DeleteReportAsync(int id)
+    {
+        if (id <= 0)
+            return false;
+
+        using var response = await _httpClient.DeleteAsync(
+            $"api/fieldreport/{id}");
+
+        return response.IsSuccessStatusCode;
     }
 
     public async Task<IEnumerable<Material>> GetMaterialsAsync()
@@ -453,50 +472,34 @@ public class ApiService : IApiService
         return new List<Material>();
     }
 
-    public async Task<Material> GetMaterialByIdAsync(int id)
+    public async Task<Material?> GetMaterialByIdAsync(int id)
     {
-        var response = await _httpClient.GetAsync("api/material/{id}");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Material>(jsonString);
-        }
-        return null;
+        using var response = await _httpClient.GetAsync($"api/material/{id}");
+
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            return null;
+
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<Material>();
     }
 
-    public async Task<Material> CreateMaterialAsync(Material material)
+    public async Task<Material?> CreateMaterialAsync(Material material)
     {
-        if (material == null)
-        {
+        using var response = await _httpClient.PostAsJsonAsync("api/material", material);
+
+        if (!response.IsSuccessStatusCode)
             return null;
-        }
 
-        var jsonString = JsonConvert.SerializeObject(material);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json"
-            );
-
-        using var response = await _httpClient.PostAsync("api/material", content);
-        return material;
+        return await response.Content.ReadFromJsonAsync<Material>();
     }
 
     public async Task<bool> EditMaterialAsync(Material material)
     {
-        if (material.MaterialID <= 0 || material == null)
-        {
+        if (material == null || material.MaterialID <= 0)
             return false;
-        }
 
-        var jsonString = JsonConvert.SerializeObject(material);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json");
-
-        using var response = await _httpClient.PutAsync(
-            $"api/material/{material.MaterialID}", content);
+        using var response = await _httpClient.PutAsJsonAsync(
+            $"api/material/{material.MaterialID}", material);
 
         return response.IsSuccessStatusCode;
     }
@@ -513,71 +516,5 @@ public class ApiService : IApiService
             );
 
         return response.IsSuccessStatusCode;
-    }
-
-    public async Task<IEnumerable<Warehouse>> ShowShelvesAsync()
-    {
-        var response = await _httpClient.GetAsync("api/warehouse");
-        if (!response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<IEnumerable<Warehouse>>(jsonString);
-        }
-        return new List<Warehouse>();
-    }
-
-    public async Task<Warehouse> GetShelfByIdAsync(int id)
-    {
-        var response = await _httpClient.GetAsync("api/warehouse/{id}");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Warehouse>(jsonString);
-        }
-        return null;
-    }
-
-    public async Task<IEnumerable<Warehouse>> GetEmptyShelvesAsync()
-    {
-        var shelves = await ShowShelvesAsync();
-        return shelves.Where(shelf => shelf.Empty).ToList();
-    }
-
-    public async Task<bool> UpdateShelfAsync(Warehouse shelf)
-    {
-        if (shelf.ShelfID <= 0 || shelf == null)
-        {
-            return false;
-        }
-
-        var jsonString = JsonConvert.SerializeObject(shelf);
-        using var content = new StringContent(
-            jsonString,
-            Encoding.UTF8,
-            "application/json");
-
-        using var response = await _httpClient.PutAsync(
-            $"api/warehouse/{shelf.ShelfID}", content);
-
-        return response.IsSuccessStatusCode;
-    }
-
-    public async Task<bool> ReserveShelfAsync(Warehouse shelf)
-    {
-        if (shelf == null)
-        {
-            return false;
-        }
-
-        var updatedShelf = new Warehouse
-        {
-            ShelfID = shelf.ShelfID,
-            Reserved = true,
-            Empty = shelf.Empty,
-            Filled = shelf.Filled,
-            StoredItem = shelf.StoredItem
-        };
-
-        return await UpdateShelfAsync(updatedShelf);
     }
 }

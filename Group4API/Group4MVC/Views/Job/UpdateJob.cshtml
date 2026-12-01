@@ -65,7 +65,7 @@
                        name="SelectedVehicleIds"
                        value="@vehicle.VehicleId"
                        checked="@(Model.Job.VehicleIds.Contains(vehicle.VehicleId))" />
-                <label>@vehicle.Make</label>
+                <label>@vehicle.Model</label>
             </div>
         }
         <span asp-validation-for="Job.VehicleIds" class="text-danger"></span>

@@ -43,6 +43,16 @@ namespace Group4API.Repositories
 
             return vehicle;
         }
+
+        public Vehicle UpdateVehicle(int Id, Vehicle vehicle)
+        {
+            var existingVehicle = _context.Vehicles.Find(Id);
+            existingVehicle.Make = vehicle.Make;
+            existingVehicle.Model = vehicle.Model;
+            existingVehicle.Year = vehicle.Year;
+            _context.SaveChanges();
+            return existingVehicle;
+        }
         public void DeleteVehicle(int Id)
         {
             var getVehicleById = GetVehicleById(Id);

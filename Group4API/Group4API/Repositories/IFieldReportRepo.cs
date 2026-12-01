@@ -13,5 +13,9 @@ namespace Group4API.Repositories
 
         FieldReport AddNewReport(FieldReport report);
 
+        bool UpdateReport(FieldReport report);
+
+        bool DeleteReport(int id);
+
     }
 }

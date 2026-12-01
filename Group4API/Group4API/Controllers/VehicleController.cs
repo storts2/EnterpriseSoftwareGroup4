@@ -48,7 +48,7 @@ namespace Group4API.Controllers
         }
 
         [HttpPost]
-        public ActionResult AddVehicle(Vehicle vehicle)
+        public ActionResult AddVehicle([FromBody] Vehicle vehicle)
         {
             if (vehicle == null)
             {
@@ -58,8 +58,15 @@ namespace Group4API.Controllers
                 });
             }
 
-            _vehicleRepo.AddVehicle(vehicle);
-            return CreatedAtAction(nameof(GetVehicleById), new { Id = vehicle.VehicleId }, vehicle);
+            var savedVehicle = _vehicleRepo.AddVehicle(vehicle);
+            return CreatedAtAction(nameof(GetVehicleById), new { Id = savedVehicle.VehicleId }, savedVehicle);
+        }
+
+        [HttpPut("{Id}")]
+        public ActionResult<Vehicle> UpdateVehicle(int Id, [FromBody] Vehicle vehicle)
+        {
+            var updatedVehicle = _vehicleRepo.UpdateVehicle(Id, vehicle);
+            return Ok(updatedVehicle);
         }
 
         [HttpDelete("{Id}")]

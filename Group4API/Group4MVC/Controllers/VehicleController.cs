@@ -35,23 +35,113 @@ namespace Group4MVC.Controllers
 
             IEnumerable<Vehicle>? vehicles = await _apiService.GetAllVehiclesAsync();
 
-            return View("Index", vehicles);
+            return RedirectToAction(nameof(Index));
         }
 
-        public async Task<IActionResult> UpdateVehicle(int Id)
+        [HttpGet]
+        public async Task<IActionResult> UpdateVehicle(int id)
         {
-            Vehicle vehicle = await _apiService.GetVehiclesByIdAsync(Id);
+            if (id <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
+
+            Vehicle? vehicle =
+                await _apiService.GetVehiclesByIdAsync(id);
+
+            if (vehicle == null)
+            {
+                return NotFound("Vehicle not found.");
+            }
 
             return View(vehicle);
         }
 
-        public async Task<IActionResult> DeleteVehicle(int Id)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateVehicle(Vehicle vehicle)
         {
-            await _apiService.DeleteVehicleAsync(Id);
+            if (vehicle.VehicleId <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
 
-            IEnumerable<Vehicle>? vehicle = await _apiService.GetAllVehiclesAsync();
+            if (!ModelState.IsValid)
+            {
+                return View(vehicle);
+            }
 
-            return View("Index", vehicle);
+            try
+            {
+                await _apiService.UpdateVehicleAsync(vehicle);
+
+                TempData["Success"] =
+                    "Vehicle updated successfully.";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException ex)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Failed to update vehicle: " + ex.Message);
+
+                return View(vehicle);
+            }
+        }
+        [HttpGet]
+        public async Task<IActionResult> DeleteVehicle(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
+
+            // Retrieve ONE vehicle, not the entire list.
+            Vehicle? vehicle =
+                await _apiService.GetVehiclesByIdAsync(id);
+
+            if (vehicle == null)
+            {
+                return NotFound("Vehicle not found.");
+            }
+
+            // Pass the individual vehicle to the view.
+            return View(vehicle);
+        }
+
+        [HttpPost]
+        [ActionName("DeleteVehicle")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteVehicleConfirmed(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
+
+            try
+            {
+                bool deleted =
+                    await _apiService.DeleteVehicleAsync(id);
+
+                if (!deleted)
+                {
+                    return NotFound("Vehicle not found.");
+                }
+
+                TempData["Success"] =
+                    "Vehicle deleted successfully.";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException)
+            {
+                TempData["Error"] =
+                    "Unable to delete the vehicle. Check the API logs.";
+
+                return RedirectToAction(nameof(Index));
+            }
         }
     }
 }
