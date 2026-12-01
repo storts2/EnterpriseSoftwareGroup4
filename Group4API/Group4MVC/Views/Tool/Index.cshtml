@@ -27,7 +27,7 @@
                 <td>@tool.Brand</td>
                 <td>@tool.Quantity</td>
                 <td>
-                    <a class="btn btn-warning btn-sm" asp-controller="Tool" asp-action="UpdateTool">Edit</a>
+                    <a class="btn btn-warning btn-sm" asp-controller="Tool" asp-action="UpdateTool" asp-route-Id="@tool.ToolId">Edit</a>
                 </td>
                 <td>
                     <a class="btn btn-warning btn-sm" asp-controller="Tool" asp-action="DeleteTool">Delete</a>

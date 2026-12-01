@@ -2,7 +2,7 @@
 
 <h2>Update Tool</h2>
 
-<form method="post" asp-controller="Tool" asp-action="UpdateTool" class="flex-column">
+<form method="post" asp-controller="Tool" asp-action="UpdateTool" asp-route-Id="@Model.ToolId" class="flex-column">
     <div class="d-flex flex-column">
         <input asp-for="ToolId" type="hidden" />
     </div>
@@ -27,4 +27,5 @@
         <input asp-for="Quantity" class="p-1 rounded-2 border-0"/>
     </div>
     <button type="submit" class="bg-sucess">Update Tool</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
 </form>
