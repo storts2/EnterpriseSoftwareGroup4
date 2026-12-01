@@ -347,17 +347,14 @@ public class ApiService : IApiService
     public async Task<Vehicle> CreateVehiclesAsync(Vehicle vehicle)
     {
         var response = await _httpClient.PostAsJsonAsync("api/vehicle", vehicle);
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
-        }
-        return null;
+
+        var jsonString = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString);
     }
 
     public async Task<bool> DeleteVehicleAsync(int id)
     {
-        var response = await _httpClient.DeleteAsync($"api/vehicle/{id}");
+        using var response = await _httpClient.DeleteAsync($"api/vehicle/{id}");
 
         return response.IsSuccessStatusCode;
     }
@@ -368,10 +365,6 @@ public class ApiService : IApiService
 
         var jsonString = await response.Content.ReadAsStringAsync();
 
-        if (!response.IsSuccessStatusCode)
-        {
-            return null;
-        }
         return JsonConvert.DeserializeObject<IEnumerable<Vehicle>>(jsonString)
             ?? new List<Vehicle>();
     }
@@ -379,23 +372,15 @@ public class ApiService : IApiService
     public async Task<Vehicle?> GetVehiclesByIdAsync(int Id)
     {
         var response = await _httpClient.GetAsync($"api/vehicle/{Id}");
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
-        }
-        return null;
+        var jsonString = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString);
     }
 
     public async Task<Vehicle> UpdateVehicleAsync(Vehicle vehicle)
     {
-        var response = await _httpClient.PutAsJsonAsync("api/vehicle", vehicle);
-        if (response.IsSuccessStatusCode)
-        {
-            var jsonString = await response.Content.ReadAsStringAsync();
-            return JsonConvert.DeserializeObject<Vehicle>(jsonString);
-        }
-        return null;
+        using var response = await _httpClient.PutAsJsonAsync("api/vehicle", vehicle);
+        var jsonString = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<Vehicle>(jsonString);
     }
 
     // Field Report, Material, and Warehouse API Service by Nabeel

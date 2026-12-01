@@ -35,14 +35,14 @@ namespace Group4MVC.Controllers
 
             IEnumerable<Vehicle>? vehicles = await _apiService.GetAllVehiclesAsync();
 
-            return View("Index", vehicles);
+            return RedirectToAction(nameof(Index));
         }
 
         public async Task<IActionResult> UpdateVehicle(int Id)
         {
             Vehicle vehicle = await _apiService.GetVehiclesByIdAsync(Id);
 
-            return View(vehicle);
+            return RedirectToAction(nameof(Index));
         }
 
         public async Task<IActionResult> DeleteVehicle(int Id)
@@ -51,7 +51,7 @@ namespace Group4MVC.Controllers
 
             IEnumerable<Vehicle>? vehicle = await _apiService.GetAllVehiclesAsync();
 
-            return View("Index", vehicle);
+            return View(vehicle);
         }
     }
 }
