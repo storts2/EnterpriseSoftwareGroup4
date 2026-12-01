@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Group4API.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<h1>Payments</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Payment ID</th>
+            <th>Payment Direction</th>
+            <th>Payment Amount</th>
+            <th>Payment Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var payment in Model)
+        {
+            <tr>
+                <td>@payment.PaymentID</td>
+                <td>@payment.PaymentDirection</td>
+                <td>@payment.PaymentAmount</td>
+                <td>@payment.PaymentDate</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@payment.PaymentID" class="btn btn-info">Details</a>
+                    <a asp-action="Update" asp-route-id="@payment.PaymentID" class="btn btn-warning">Update</a>
+                    <a asp-action="Delete" asp-route-id="@payment.PaymentID" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
