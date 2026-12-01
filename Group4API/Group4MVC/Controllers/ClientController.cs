@@ -19,25 +19,38 @@ namespace Group4MVC.Controllers
             return View(clients);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Update()
+        {
+            return View();
+        }
+
+
+        [HttpPost]
         public async Task<IActionResult> Create(Client client)
         {
             await _apiService.CreateClientAsync(client);
-            IEnumerable<Client>? clients = await _apiService.GetAllClientsAsync();
-            return View("Index", clients);
+            return RedirectToAction("Index");
         }
 
+        [HttpPost]
         public async Task<IActionResult> Update(Client client)
         {
             await _apiService.UpdateClientAsync(client);
-            IEnumerable<Client>? clients = await _apiService.GetAllClientsAsync();
-            return View("Index", clients);
+            return RedirectToAction("Index");
         }
 
+        [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
             await _apiService.DeleteClientByIdAsync(id);
-            IEnumerable<Client>? clients = await _apiService.GetAllClientsAsync();
-            return View("Index", clients);
+            return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Details(int id)
