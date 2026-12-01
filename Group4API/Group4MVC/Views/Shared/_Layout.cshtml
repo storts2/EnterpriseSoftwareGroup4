@@ -125,6 +125,27 @@
                             <a class="nav-link dropdown-toggle" href="#"
                                id="jobsDropdown" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Tools
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="jobsDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Tool" asp-action="Index">
+                                        All Tools
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Tool" asp-action="AddTool">
+                                        Create Tool
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#"
+                               id="jobsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
                                 Clients
                             </a>
 
