@@ -1,22 +1,36 @@
-﻿@model Vehicle
+﻿@model Group4MVC.ViewModels.AddVehicleViewModel;
+
+@{
+    ViewData["Title"] = "Add Vehicle";
+}
 
 <h2>Add a vehicle</h2>
 
-<form method="post" asp-controller="Vehicle" asp-action="CreateVehicle" class="flex-column">
+<form method="post" asp-controller="Vehicle" asp-action="CreateVehicle" class="flex-column" novalidate>
+    <div asp-validation-summary="All"
+    class="text-danger mb-3"
+    role="alert"></div>
     <div class="d-flex flex-column">
-        <label asp-for="Make">Make</label>
-        <input asp-for="Make" class="p-1 rounded-2 border-0" placeholder="Ferrari"/>
+        <label asp-for="Make" class="form-label">Make</label>
+        <input asp-for="Make" class="form-control" placeholder="Ferrari"/>
+        <span asp-validation-for="Make" class="text-danger"></span>
     </div>
     <div class="d-flex flex-column">
-        <label asp-for="Model">Model</label>
-        <input asp-for="Model" class="p-1 rounded-2 border-0" placeholder="458"/>
+        <label asp-for="Model" class="form-label">Model</label>
+        <input asp-for="Model" class="form-control" placeholder="458"/>
+        <span asp-validation-for="Model" class="text-danger"></span>
     </div>
     <div class="d-flex flex-column">
-        <label asp-for="Year">Year</label>
-        <input asp-for="Year" class="p-1 rounded-2 border-0" placeholder="2026"/>
+        <label asp-for="Year" class="form-label">Year</label>
+        <input asp-for="Year" type="number" class="form-control" placeholder="2026"/>
+        <span asp-validation-for="Year" class="text-danger"></span>
     </div>
-    <button type="submit" class="bg-success">submit</button>
+    <button type="submit" class="btn btn-success">submit</button>
     <a asp-action="Index" class="btn btn-secondary">
         Cancel
     </a>
 </form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+}

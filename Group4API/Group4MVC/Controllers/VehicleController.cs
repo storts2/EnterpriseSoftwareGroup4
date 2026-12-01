@@ -1,6 +1,7 @@
 ﻿using Group4API.Models;
 using Group4MVC.Services;
 using Microsoft.AspNetCore.Mvc;
+using Group4MVC.ViewModels;
 
 namespace Group4MVC.Controllers
 {
@@ -19,23 +20,61 @@ namespace Group4MVC.Controllers
             return View(vehicles ?? Enumerable.Empty<Vehicle>());
         }
 
+        [HttpGet]
         public IActionResult AddVehicle()
         {
-            return View();
+            return View(new AddVehicleViewModel());
         }
 
-        public async Task<IActionResult> CreateVehicle(Vehicle vehicle)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateVehicle(AddVehicleViewModel form)
         {
             if (!ModelState.IsValid)
             {
-                return View("AddVehicle", vehicle);
+                return View("AddVehicle", form);
             }
 
-            await _apiService.CreateVehiclesAsync(vehicle);
+            var vehicle = new Vehicle
+            {
+                Make = form.Make!.Trim(),
+                Model = form.Model!.Trim(),
+                Year = form.Year!.Value
+            };
 
-            IEnumerable<Vehicle>? vehicles = await _apiService.GetAllVehiclesAsync();
-
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                await _apiService.CreateVehiclesAsync(vehicle);
+                TempData["Success"] = "Vehicle added successfully.";
+                IEnumerable<Vehicle>? vehicles = await _apiService.GetAllVehiclesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Can't save the vehicle" +
+                    "Verify the functioning of the API's performance and try again.");
+            }
+            catch (TaskCanceledException)
+            {
+                ModelState.AddModelError(string.Empty,
+                    "Please try again as the request has timed out.");
+            }
+            catch (InvalidOperationException)
+            {
+                ModelState.AddModelError(string.Empty,
+                    "When trying to save the vehicle " +
+                    "An unexpected response was returned by the API.");
+            }
+            catch (Newtonsoft.Json.JsonException)
+            {
+                ModelState.AddModelError(string.Empty,
+                    "Please try again because " +
+                    "invalid vehicle data was returned by the " +
+                    "API.");
+            }
+            return View("AddVehicle", form);
         }
 
         [HttpGet]
