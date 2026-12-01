@@ -44,7 +44,7 @@ public class JobController : Controller
 
             Vehicles = vehicles
                 .Where(v => job.VehicleIds.Contains(v.VehicleId))
-                .Select(v => v.Make)
+                .Select(v => v.Model)
                 .ToList()
 
         }).ToList();
