@@ -62,6 +62,30 @@ namespace Group4API.Controllers
             return CreatedAtAction(nameof(GetToolById), new { Id = addTool.ToolId }, addTool);
         }
 
+        [HttpPut("{Id:int}")]
+        public ActionResult<Tools> UpdateTool(int Id, [FromBody] Tools tool)
+        {
+            if (Id <= 0 || tool == null || Id != tool.ToolId)
+            {
+                return BadRequest("Tool Id not found.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            try
+            {
+                var updatedTool = _toolRepo.UpdateTool(Id, tool);
+                return Ok(updatedTool);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
         [HttpDelete("{Id}")]
         public ActionResult DeleteTool(int Id)
         {

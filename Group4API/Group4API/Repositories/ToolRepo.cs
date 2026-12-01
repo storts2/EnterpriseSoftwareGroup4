@@ -44,6 +44,35 @@ namespace Group4API.Repositories
             _context.SaveChanges();
             return tool;
         }
+
+        public Tools UpdateTool(int Id, Tools tool)
+        {
+            if (Id <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Id));
+            }
+
+            if (tool == null)
+            {
+                throw new ArgumentNullException(nameof(tool));
+            }
+
+            var existingTool = _context.Tools.FirstOrDefault(t => t.ToolId == Id);
+
+            if (existingTool == null)
+            {
+                throw new KeyNotFoundException($"Tool {Id} is not found.");
+            }
+
+            existingTool.Name = tool.Name;
+            existingTool.Description = tool.Description;
+            existingTool.Category = tool.Category;
+            existingTool.Brand = tool.Brand;
+            existingTool.Quantity = tool.Quantity;
+
+            _context.SaveChanges();
+            return existingTool;
+        }
         public void DeleteTool(int Id)
         {
             var toolById = GetToolById(Id);
