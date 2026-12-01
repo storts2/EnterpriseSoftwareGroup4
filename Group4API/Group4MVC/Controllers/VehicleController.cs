@@ -39,24 +39,56 @@ namespace Group4MVC.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> UpdateVehicle(int Id)
+        public async Task<IActionResult> UpdateVehicle(int id)
         {
-            if (Id <= 0)
+            if (id <= 0)
             {
-                return BadRequest();
+                return BadRequest("Invalid vehicle ID.");
             }
 
             Vehicle? vehicle =
-                await _apiService.GetVehiclesByIdAsync(Id);
+                await _apiService.GetVehiclesByIdAsync(id);
 
             if (vehicle == null)
             {
-                return NotFound();
+                return NotFound("Vehicle not found.");
             }
 
             return View(vehicle);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateVehicle(Vehicle vehicle)
+        {
+            if (vehicle.VehicleId <= 0)
+            {
+                return BadRequest("Invalid vehicle ID.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(vehicle);
+            }
+
+            try
+            {
+                await _apiService.UpdateVehicleAsync(vehicle);
+
+                TempData["Success"] =
+                    "Vehicle updated successfully.";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (HttpRequestException ex)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Failed to update vehicle: " + ex.Message);
+
+                return View(vehicle);
+            }
+        }
         public async Task<IActionResult> DeleteVehicle(int Id)
         {
             await _apiService.DeleteVehicleAsync(Id);
