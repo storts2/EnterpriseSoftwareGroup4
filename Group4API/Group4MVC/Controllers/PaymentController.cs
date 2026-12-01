@@ -1,7 +1,7 @@
 ﻿using Group4API.Models;
 using Group4MVC.Services;
 using Microsoft.AspNetCore.Mvc;
-
+// made by Johny
 namespace Group4MVC.Controllers
 {
     public class PaymentController : Controller
@@ -26,9 +26,10 @@ namespace Group4MVC.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Update()
+        public async Task<IActionResult> Update(int id)
         {
-            return View();
+            var payment = await _apiService.GetPaymentByIdAsync(id);
+            return View(payment);
         }
 
         [HttpPost]
