@@ -28,9 +28,7 @@ else
                     <tr>
                         <td>@item.ReportID</td>
                         <td>@item.Date.ToString("yyyy-MM-dd")</td>
-                        <td>@(item.EmployeeID?.EmployeeId.ToString() ?? "Unavailable")</td>
-                        <td>@(item.Arrived ? "Yes" : "No")</td>
-                        <td>@(item.QuotaComplete ? "Yes" : "No")</td>
+                        <td>@(item.EmployeeId.ToString() ?? "Unavailable")</td>
                         <td>
                             <a asp-action="Details" asp-route-id="@item.ReportID">Details</a>
                             <a asp-action="Edit" asp-route-id="@item.ReportID">Edit</a>

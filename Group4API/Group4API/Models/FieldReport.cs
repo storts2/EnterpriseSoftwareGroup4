@@ -18,7 +18,7 @@ namespace Group4API.Models
         public bool QuotaComplete { get; set; }
 
         [Range(1, int.MaxValue, ErrorMessage = "Enter a valid employee ID.")]
-        public Employee EmployeeID { get; set; }
+        public int EmployeeId { get; set; }
 
         [JsonIgnore]
         public Employee? Employee { get; set; }
