@@ -40,6 +40,14 @@ public class JobController: ControllerBase
         return CreatedAtAction("GetJobById", new { id = addJob.JobId }, addJob);
     }
 
+    [HttpPut]
+    public ActionResult<Job> Update([FromBody] Job job)
+    {
+        Job updatedJob = _jobs.UpdateJob(job);
+
+        return CreatedAtAction("GetJobById", new { id = updatedJob.JobId }, updatedJob);
+    }
+
     [HttpDelete("{id}")]
     public ActionResult DeleteJobById(int id)
     {

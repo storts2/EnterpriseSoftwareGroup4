@@ -11,5 +11,7 @@ public interface IJobRepo
 
     Job AddJob(Job job);
 
+    Job UpdateJob(Job job);
+
     void DeleteJobById(int id);
 }

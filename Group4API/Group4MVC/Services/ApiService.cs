@@ -4,6 +4,8 @@ using System.Text;
 
 namespace Group4MVC.Services;
 
+// Made by Matthew
+
 public class ApiService : IApiService
 {
     private readonly HttpClient _httpClient;
@@ -39,6 +41,17 @@ public class ApiService : IApiService
     public async Task<Job> CreateJobAsync(Job job)
     {
         var response = await _httpClient.PostAsJsonAsync("api/job", job);
+        if (response.IsSuccessStatusCode)
+        {
+            var jsonString = await response.Content.ReadAsStringAsync();
+            return JsonConvert.DeserializeObject<Job>(jsonString);
+        }
+        return null;
+    }
+
+    public async Task<Job> UpdateJobAsync(Job job)
+    {
+        var response = await _httpClient.PutAsJsonAsync("api/job", job);
         if (response.IsSuccessStatusCode)
         {
             var jsonString = await response.Content.ReadAsStringAsync();
@@ -106,7 +119,7 @@ public class ApiService : IApiService
         return response.IsSuccessStatusCode;
     }
 
-    // client, payment, and schedule methods - Johny
+    // client, payment, and schedule methods - Johny helped
     public async Task<IEnumerable<Client>> GetAllClientsAsync()
     {
         var response = await _httpClient.GetAsync("api/client");
@@ -257,7 +270,7 @@ public class ApiService : IApiService
         return null;
     }
 
-    // Tools and Vehicles methods created by Haseeb
+    // Tools and Vehicles methods created by Haseeb helped
     public async Task<bool> CreateToolsAsync(Tools tool)
     {
         if (tool == null)
@@ -414,6 +427,7 @@ public class ApiService : IApiService
         return response.IsSuccessStatusCode;
     }
 
+    // Field Report, Material, and Warehouse API Service by Nabeel
     public async Task<IEnumerable<FieldReport>> GetReportAsync()
     {
         var response = await _httpClient.GetAsync("api/fieldreport");
