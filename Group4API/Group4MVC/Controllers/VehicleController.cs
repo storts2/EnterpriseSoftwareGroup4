@@ -33,23 +33,18 @@ namespace Group4MVC.Controllers
                 return View("AddVehicle", vehicle);
             }
 
-            bool success = await _apiService.CreateVehiclesAsync(vehicle);
-            if (!success)
-            {
-                ModelState.AddModelError("", "Vehicle creation cannot happen.");
-                return View("AddVehicle", vehicle);
-            }
+            await _apiService.CreateVehiclesAsync(vehicle);
 
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateVehicle(int Id, Vehicle vehicle)
+        public async Task<IActionResult> UpdateVehicle(Vehicle vehicle)
         {
-            if (Id <= 0 || Id != vehicle.VehicleId)
+            if (vehicle == null)
             {
-                return BadRequest("The wrong vehicle Id is provided.");
+                return BadRequest("The wrong vehicle information is provided.");
             }
 
             if (!ModelState.IsValid)
@@ -57,13 +52,7 @@ namespace Group4MVC.Controllers
                 return View(vehicle);
             }
 
-            bool success = await _apiService.UpdateVehicleAsync(Id, vehicle);
-
-            if (!success)
-            {
-                ModelState.AddModelError("", "The vehicle cannot be updated.");
-                return View(vehicle);
-            }
+            await _apiService.UpdateVehicleAsync(vehicle);
 
             return RedirectToAction(nameof(Index));
         }
