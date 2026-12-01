@@ -1,0 +1,25 @@
+﻿@model Group4API.Models.FieldReport
+@{
+    ViewData["Title"] = "Delete Field Report";
+}
+
+<h1>Delete Field Report</h1>
+
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<p>Delete this report from database?</p>
+<dl class="row">
+    <dt class="col-sm-3">Report</dt>
+    <dd class="col-sm-9">@Model.ReportID</dd>
+    <dt class="col-sm-3">Date</dt>
+    <dd class="col-sm-9">@Model.Date.ToString("yyyy-MM-dd")</dd>
+    <dt class="col-sm-3">Employee ID</dt>
+    <dd class="col-sm-9">@(Model.EmployeeID?.EmployeeId.ToString() ?? "Unavailable")</dd>
+    <dt class="col-sm-3">Arrived</dt>
+    <dd class="col-sm-9">@(Model.Arrived ? "Yes" : "No")</dd>
+    <dt class="col-sm-3">Quota Complete</dt>
+    <dd class="col-sm-9">@(Model.QuotaComplete ? "Yes" : "No")</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.ReportID" method="post">
+    <button type="submit" class="btn btn-danger">Delete Material</button>
+    <a asp-action="Details" asp-route-id="@Model.ReportID" class="btn btn-outline">Cancel</a>
+</form>

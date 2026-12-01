@@ -55,8 +55,10 @@ public interface IApiService
 
     // Field Report methods - Nabeel
     Task<IEnumerable<FieldReport>> GetReportAsync();
-    Task<FieldReport> GetReportByIdAsync(int id);
-    Task<FieldReport> AddNewReportAsync(FieldReport fieldReport);
+    Task<FieldReport?> GetReportByIdAsync(int id);
+    Task<FieldReport?> AddNewReportAsync(FieldReport fieldReport);
+    Task<bool> UpdateReportAsync(FieldReport report);
+    Task<bool> DeleteReportAsync(int id);
 
     // Material methods - Nabeel
     Task<IEnumerable<Material>> GetMaterialsAsync();
