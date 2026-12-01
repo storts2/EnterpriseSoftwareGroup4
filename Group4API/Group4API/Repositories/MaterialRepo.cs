@@ -43,7 +43,6 @@ namespace Group4API.Repositories
                 oldMaterial.Category = material.Category;
                 oldMaterial.Price = material.Price;
                 oldMaterial.Quantity = material.Quantity;
-                oldMaterial.StorageLocation = material.StorageLocation;
                 _context.SaveChanges();
             }
         }
