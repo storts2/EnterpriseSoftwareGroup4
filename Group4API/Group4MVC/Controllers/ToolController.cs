@@ -85,6 +85,21 @@ namespace Group4MVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        [ActionName("DeleteTool")]
+        public async Task<IActionResult> ConfirmDeleteTool(int id)
+        {
+            if (id <= 0)
+                return BadRequest("Wrong tool ID provided.");
+
+            var tool = await _apiService.GetToolsByIdAsync(id);
+
+            if (tool == null)
+                return NotFound($"Tool {id} could not be found.");
+
+            return View("DeleteTool", tool);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteTool(int Id)
